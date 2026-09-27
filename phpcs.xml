@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<ruleset name="Overlay Sounds">
+	<description>Coding standards for the Overlay Sounds child theme and core plugin.</description>
+
+	<!-- Only our own code. -->
+	<file>wp-content/themes/overlay-sounds-child</file>
+	<file>wp-content/plugins/overlay-sounds-core</file>
+
+	<exclude-pattern>*/vendor/*</exclude-pattern>
+	<exclude-pattern>*/node_modules/*</exclude-pattern>
+
+	<arg name="extensions" value="php"/>
+	<arg name="basepath" value="."/>
+	<arg value="sp"/>
+
+	<rule ref="WordPress-Extra"/>
+
+	<config name="minimum_wp_version" value="6.5"/>
+
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="overlay-sounds-child"/>
+				<element value="overlay-sounds-core"/>
+			</property>
+		</properties>
+	</rule>
+
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="overlay_sounds"/>
+			</property>
+		</properties>
+	</rule>
+</ruleset>

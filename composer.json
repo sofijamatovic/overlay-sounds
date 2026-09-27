@@ -1,0 +1,14 @@
+{
+    "name": "overlay-sounds/site",
+    "description": "Overlay Sounds dev tooling",
+    "type": "project",
+    "config": {
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true
+        }
+    },
+    "require-dev": {
+        "squizlabs/php_codesniffer": "^3.13",
+        "wp-coding-standards/wpcs": "^3.4"
+    }
+}

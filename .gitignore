@@ -6,6 +6,9 @@
 # ...except these files
 !/.gitignore
 !/.gitattributes
+!/composer.json
+!/composer.lock
+!/phpcs.xml
 !/CLAUDE.md
 
 # wp-content: only the child theme and the custom plugin
