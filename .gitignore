@@ -5,6 +5,7 @@
 
 # ...except these files
 !/.gitignore
+!/.gitattributes
 !/CLAUDE.md
 
 # wp-content: only the child theme and the custom plugin
