@@ -5,7 +5,7 @@
  * Version:           0.1.0
  * Requires at least: 6.5
  * Requires PHP:      8.2
- * Requires Plugins:  woocommerce, dokan-lite
+ * Requires Plugins:  woocommerce
  * Text Domain:       overlay-sounds-core
  *
  * @package Overlay_Sounds_Core

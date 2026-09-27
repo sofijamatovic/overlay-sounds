@@ -1,20 +1,27 @@
 # Overlay Sounds — Project Rules
 
-C2C marketplace for selling music (digital downloads). Sellers (vendors) upload tracks/albums,
-buyers purchase and download them. Built on WordPress + WooCommerce + Dokan.
+Single-seller online shop for selling music (digital downloads). One seller uploads tracks/albums,
+customers purchase and download them. Built on WordPress + WooCommerce.
 The owner communicates in Serbian; code, comments and commit messages are in English.
+
+## Roles
+
+- `administrator` — site owner; the only role that manages plugins, themes and site settings.
+- `shop_manager` — the single seller; manages products, orders and customers in WooCommerce.
+- `customer` — everyone else. This is the default role for new users; guest checkout is disabled.
+- Code must never grant `administrator` or `shop_manager` to users.
 
 ## Stack & structure
 
 - Local environment only (LocalWP / Docker). NEVER run commands against production.
-- WordPress + WooCommerce + Dokan Lite, installed and configured via WP-CLI (`wp ...`).
+- WordPress + WooCommerce, installed and configured via WP-CLI (`wp ...`).
 - All custom work lives in exactly two places:
   - `wp-content/themes/overlay-sounds-child/` — child theme (templates, CSS, front-end JS)
   - `wp-content/plugins/overlay-sounds-core/` — custom plugin (business logic, hooks, endpoints)
-- NEVER edit WordPress core, parent theme, WooCommerce, Dokan or any third-party plugin files.
+- NEVER edit WordPress core, parent theme, WooCommerce or any third-party plugin files.
   Change behaviour only through hooks, filters and template overrides in the child theme.
 - Prefer configuration and existing plugin features over new custom code. Before writing code,
-  check whether a WooCommerce/Dokan setting or hook already solves it, and say so.
+  check whether a WooCommerce setting or hook already solves it, and say so.
 
 ## Workflow
 
@@ -35,11 +42,13 @@ The owner communicates in Serbian; code, comments and commit messages are in Eng
 ### Authentication & access control (IDOR)
 - Every endpoint, AJAX handler, REST route, shortcode or template that reads or changes data must:
   1. check capability with `current_user_can()`, and
-  2. verify ownership of the specific object (order, product, file, vendor profile),
-     e.g. `$order->get_customer_id() === get_current_user_id()` or product author === current vendor.
+  2. for customer-facing data, verify ownership of the specific object (order, download, file,
+     account), e.g. `$order->get_customer_id() === get_current_user_id()`.
+- Shop management (products, orders, customers) requires `manage_woocommerce`
+  (shop_manager and administrator only).
 - Never trust IDs from the request (`$_GET`, `$_POST`, REST params) without the ownership check.
 - REST routes must define a real `permission_callback`; never `__return_true` for non-public data.
-- A vendor must never be able to read or modify another vendor's products, orders, files or earnings.
+- A customer must never be able to read another customer's orders, downloads or account data.
 
 ### Injection, XSS & CSRF
 - All SQL goes through `$wpdb->prepare()`. No string concatenation in queries.
@@ -50,7 +59,7 @@ The owner communicates in Serbian; code, comments and commit messages are in Eng
   `check_ajax_referer()`.
 - Never use `eval()`, `extract()` on request data, or `unserialize()` on user input.
 
-### File uploads (vendor audio)
+### File uploads (seller audio)
 - Allow only audio types: mp3, wav, flac (check both extension and MIME via `wp_check_filetype_and_ext()`).
 - Enforce a max file size. Reject everything else, especially `.php`, `.phtml`, `.svg`, `.html`.
 - Uploaded files must never be executable; the server must not run PHP from upload folders.
@@ -58,6 +67,7 @@ The owner communicates in Serbian; code, comments and commit messages are in Eng
 - Public previews (short, low-bitrate clips) are the only audio files allowed in public folders.
 
 ### Downloads
+- Downloads require login (`woocommerce_downloads_require_login = yes`).
 - WooCommerce download method must be "Force downloads" or "X-Accel-Redirect/X-Sendfile",
   never "Redirect only". Never expose a direct URL to a full-quality file.
 - Downloads are only served to customers with a completed order for that product,
