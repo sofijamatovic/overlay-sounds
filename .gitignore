@@ -1,0 +1,38 @@
+# Whitelist approach: ignore everything, then re-include only our own code.
+
+# Ignore everything in the project root...
+/*
+
+# ...except these files
+!/.gitignore
+!/CLAUDE.md
+
+# wp-content: only the child theme and the custom plugin
+!/wp-content/
+/wp-content/*
+
+!/wp-content/themes/
+/wp-content/themes/*
+!/wp-content/themes/overlay-sounds-child/
+
+!/wp-content/plugins/
+/wp-content/plugins/*
+!/wp-content/plugins/overlay-sounds-core/
+
+# Explicitly never commit these (already covered above, listed for clarity)
+/wp-config.php
+/wp-content/uploads/
+
+# Safety net inside the tracked folders
+.env
+.env.*
+*.sql
+*.sql.gz
+*.log
+*.mp3
+*.wav
+*.flac
+vendor/
+node_modules/
+.DS_Store
+Thumbs.db
