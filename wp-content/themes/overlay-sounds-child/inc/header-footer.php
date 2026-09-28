@@ -72,7 +72,8 @@ function overlay_sounds_enqueue_header_footer() {
 add_action( 'wp_enqueue_scripts', 'overlay_sounds_enqueue_header_footer', 25 );
 
 /**
- * Product categories for the Kits menu: non-empty, without the default "Uncategorized".
+ * Product categories for the Kits menu, footer and home: non-empty, without the
+ * default "Uncategorized", in the brand order (Drum, Multi, Loop, Free; others after).
  *
  * @return WP_Term[]
  */
@@ -91,8 +92,86 @@ function overlay_sounds_get_kit_categories() {
 		)
 	);
 
-	return is_wp_error( $terms ) ? array() : $terms;
+	if ( is_wp_error( $terms ) ) {
+		return array();
+	}
+
+	$order = array( 'drum-kits', 'multi-kits', 'loop-kits', 'free-kits' );
+	usort(
+		$terms,
+		static function ( $a, $b ) use ( $order ) {
+			$pos_a = array_search( $a->slug, $order, true );
+			$pos_b = array_search( $b->slug, $order, true );
+			$pos_a = false === $pos_a ? PHP_INT_MAX : $pos_a;
+			$pos_b = false === $pos_b ? PHP_INT_MAX : $pos_b;
+
+			return $pos_a <=> $pos_b;
+		}
+	);
+
+	return $terms;
 }
+
+/**
+ * Kits mega menu data: each category with the cover of its newest kit.
+ *
+ * Cover image IDs are cached in a transient that is cleared whenever a product
+ * or product category changes (see overlay_sounds_flush_kit_menu_cache()).
+ *
+ * @return array[] List of [ 'term' => WP_Term, 'image_id' => int ].
+ */
+function overlay_sounds_get_kit_menu_items() {
+	$terms = overlay_sounds_get_kit_categories();
+	if ( ! $terms || ! function_exists( 'wc_get_products' ) ) {
+		return array();
+	}
+
+	$covers = get_transient( 'overlay_sounds_kit_menu_covers' );
+	if ( ! is_array( $covers ) ) {
+		$covers = array();
+		foreach ( $terms as $term ) {
+			$ids = wc_get_products(
+				array(
+					'status'     => 'publish',
+					'visibility' => 'catalog',
+					'category'   => array( $term->slug ),
+					'limit'      => 1,
+					'orderby'    => 'date',
+					'order'      => 'DESC',
+					'return'     => 'ids',
+				)
+			);
+
+			$covers[ $term->term_id ] = $ids ? absint( get_post_thumbnail_id( $ids[0] ) ) : 0;
+		}
+		set_transient( 'overlay_sounds_kit_menu_covers', $covers, 12 * HOUR_IN_SECONDS );
+	}
+
+	$items = array();
+	foreach ( $terms as $term ) {
+		$items[] = array(
+			'term'     => $term,
+			'image_id' => isset( $covers[ $term->term_id ] ) ? absint( $covers[ $term->term_id ] ) : 0,
+		);
+	}
+
+	return $items;
+}
+
+/**
+ * Clear the Kits menu cover cache.
+ */
+function overlay_sounds_flush_kit_menu_cache() {
+	delete_transient( 'overlay_sounds_kit_menu_covers' );
+}
+add_action( 'save_post_product', 'overlay_sounds_flush_kit_menu_cache' );
+add_action( 'woocommerce_update_product', 'overlay_sounds_flush_kit_menu_cache' );
+add_action( 'trashed_post', 'overlay_sounds_flush_kit_menu_cache' );
+add_action( 'untrashed_post', 'overlay_sounds_flush_kit_menu_cache' );
+add_action( 'deleted_post', 'overlay_sounds_flush_kit_menu_cache' );
+add_action( 'created_product_cat', 'overlay_sounds_flush_kit_menu_cache' );
+add_action( 'edited_product_cat', 'overlay_sounds_flush_kit_menu_cache' );
+add_action( 'delete_product_cat', 'overlay_sounds_flush_kit_menu_cache' );
 
 /**
  * Number of items in the cart (0 when WooCommerce or the cart is unavailable).
@@ -134,6 +213,28 @@ function overlay_sounds_cart_fragment( $fragments ) {
 	return $fragments;
 }
 add_filter( 'woocommerce_add_to_cart_fragments', 'overlay_sounds_cart_fragment' );
+
+/**
+ * Social profiles (footer). External links open in a new tab.
+ *
+ * @return array[] List of [ 'label' => string, 'url' => string ].
+ */
+function overlay_sounds_get_social_links() {
+	return array(
+		array(
+			'label' => __( 'Overlay Sounds on Instagram', 'overlay-sounds-child' ),
+			'url'   => 'https://www.instagram.com/overlaysounds/',
+		),
+		array(
+			'label' => __( 'Makavel on Instagram', 'overlay-sounds-child' ),
+			'url'   => 'https://www.instagram.com/prodmakavel/',
+		),
+		array(
+			'label' => __( 'Makavel on YouTube', 'overlay-sounds-child' ),
+			'url'   => 'https://www.youtube.com/@prod.makavel',
+		),
+	);
+}
 
 /**
  * Published legal pages for the footer, in display order.

@@ -1,0 +1,727 @@
+/*
+ * Home page (front-page.php). Readable without JS; home.js adds the motion.
+ */
+
+.os-home {
+	overflow-x: clip;
+}
+
+.os-section {
+	padding: var(--section) var(--gutter);
+}
+
+.os-section__title {
+	margin: 0 0 clamp(1.5rem, 4vw, 3rem);
+	font-size: var(--fs-h2);
+}
+
+.os-eyebrow {
+	margin: 0 0 1rem;
+	font-family: var(--font-body);
+	font-size: 0.8125rem;
+	font-weight: 600;
+	letter-spacing: 0.16em;
+	line-height: 1.4;
+	text-transform: uppercase;
+	color: var(--paper-muted);
+}
+
+.os-btn,
+.os-home .button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 1rem 1.9rem;
+	border: 0;
+	border-radius: 0;
+	background: var(--deep-blue);
+	color: var(--paper);
+	font-family: var(--font-body);
+	font-size: 0.9375rem;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-decoration: none;
+	text-transform: uppercase;
+	box-shadow: 0 0 2.5rem rgba(4, 119, 247, 0.35);
+	cursor: pointer;
+	transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.os-btn:hover,
+.os-btn:focus-visible,
+.os-home .button:hover,
+.os-home .button:focus-visible {
+	background: var(--deep-blue-dark);
+	color: var(--paper);
+	box-shadow: 0 0 3.5rem rgba(4, 119, 247, 0.55);
+}
+
+.os-btn:disabled {
+	opacity: 0.55;
+	box-shadow: none;
+	cursor: not-allowed;
+}
+
+
+/* ---------- [1] Hero ---------- */
+
+.os-hero {
+	position: relative;
+	isolation: isolate;
+	display: grid;
+	place-items: center;
+	min-height: 100vh;
+	min-height: 100svh;
+	margin-top: calc(-1 * var(--header-h));
+	padding: calc(var(--header-h) + 2rem) var(--gutter) 4rem;
+	overflow: hidden;
+	text-align: center;
+}
+
+/*
+ * Veljko's background image (already grainy) over a CSS gradient that shows
+ * while the image loads or if it fails.
+ */
+.os-hero__bg {
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background:
+		radial-gradient(120% 70% at 70% -5%, rgba(216, 235, 248, 0.9) 0%, rgba(216, 235, 248, 0) 55%),
+		radial-gradient(80% 60% at 15% 50%, rgba(4, 119, 247, 0.95) 0%, rgba(4, 119, 247, 0) 70%),
+		linear-gradient(180deg, var(--deep-blue) 0%, var(--navy) 58%, var(--ink) 100%);
+}
+
+.os-hero__img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: 35% 50%;
+}
+
+/* Soft fade into the page at the bottom edge. */
+.os-hero__bg::after {
+	content: "";
+	position: absolute;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	height: 18%;
+	background: linear-gradient(180deg, rgba(14, 14, 19, 0) 0%, var(--ink) 100%);
+}
+
+.os-hero__content {
+	width: 100%;
+	max-width: 90rem;
+}
+
+.os-hero__title {
+	margin: 0;
+	font-size: clamp(3.5rem, 11vw, 12rem);
+	line-height: 0.88;
+	/* Soft drop shadow, like the text in Veljko's hero artwork. */
+	text-shadow: 0 0.06em 0.25em rgba(6, 24, 95, 0.45);
+}
+
+.os-hero__title-inner {
+	display: inline-block;
+}
+
+.os-hero__title .script {
+	display: inline-block;
+	padding: 0 0.04em;
+	font-size: 0.62em;
+	line-height: 1;
+	color: var(--paper);
+	text-shadow: 0.03em 0.08em 0.12em rgba(0, 0, 0, 0.35);
+	transform: translateY(-0.12em);
+}
+
+.os-hero__cta {
+	max-width: none;
+	margin: clamp(2rem, 5vw, 3.5rem) 0 0;
+}
+
+/* Hidden only until home.js starts the intro (flag set in <head>, auto-removed after 3s). */
+.os-anim:not(.os-anim-done) .os-hero__title-inner,
+.os-anim:not(.os-anim-done) .os-hero__cta {
+	opacity: 0;
+}
+
+/* ---------- [2] Marquee ---------- */
+
+.os-marquee {
+	overflow: hidden;
+	padding: 1.1rem 0;
+	border-block: 1px solid var(--line);
+	background: var(--ink);
+}
+
+.os-marquee__track {
+	display: flex;
+	width: max-content;
+	animation: os-marquee 42s linear infinite;
+}
+
+.os-marquee__group {
+	display: flex;
+	flex-shrink: 0;
+	align-items: center;
+	gap: 2rem;
+	padding-right: 2rem;
+}
+
+.os-marquee__item {
+	font-family: var(--font-display);
+	font-size: clamp(1.5rem, 3.5vw, 3rem);
+	line-height: 1;
+	white-space: nowrap;
+	text-transform: uppercase;
+}
+
+.os-marquee__star {
+	color: var(--signal-blue);
+	font-size: clamp(1rem, 2vw, 1.75rem);
+}
+
+@keyframes os-marquee {
+
+	to {
+		transform: translateX(-50%);
+	}
+}
+
+/* ---------- [3] Featured kit ---------- */
+
+.os-featured__inner {
+	display: grid;
+	gap: clamp(2rem, 5vw, 5rem);
+	align-items: center;
+	max-width: 90rem;
+	margin: 0 auto;
+}
+
+.os-featured__cover {
+	position: relative;
+	display: block;
+}
+
+/* Blue glow behind the cover (light, not a box). */
+.os-featured__cover::before {
+	content: "";
+	position: absolute;
+	inset: 8%;
+	z-index: -1;
+	background: var(--signal-blue);
+	filter: blur(70px);
+	opacity: 0.45;
+}
+
+.os-featured__cover img {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 1;
+	object-fit: cover;
+}
+
+.os-featured__name {
+	margin: 0 0 0.75rem;
+	font-size: var(--fs-h1);
+}
+
+.os-featured__name a {
+	color: var(--paper);
+	text-decoration: none;
+}
+
+.os-featured__name a:hover,
+.os-featured__name a:focus-visible {
+	color: var(--ice);
+}
+
+.os-featured__price {
+	margin: 0 0 1.25rem;
+	font-family: var(--font-display);
+	font-size: var(--fs-h3);
+	color: var(--paper);
+}
+
+.os-featured__text {
+	margin-bottom: 2rem;
+	color: var(--paper-muted);
+}
+
+.os-featured__actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 1rem;
+}
+
+.os-featured__actions .added_to_cart {
+	color: var(--paper);
+}
+
+.os-preview-slot {
+	padding: 0.9rem 1.25rem;
+	border: 1px dashed var(--line);
+	color: var(--paper-muted);
+	font-size: var(--fs-small);
+}
+
+@media (min-width: 900px) {
+
+	.os-featured__inner {
+		grid-template-columns: 1fr 1fr;
+	}
+}
+
+/* ---------- [4] Categories ---------- */
+
+.os-cats__inner {
+	max-width: 90rem;
+	margin: 0 auto;
+}
+
+.os-cats__grid {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 1rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.os-cats__tile {
+	position: relative;
+	max-width: none;
+	aspect-ratio: 1;
+	overflow: hidden;
+	isolation: isolate;
+	background:
+		radial-gradient(90% 70% at 25% 15%, rgba(4, 119, 247, 0.55) 0%, rgba(4, 119, 247, 0) 65%),
+		linear-gradient(160deg, var(--navy) 0%, var(--ink) 85%);
+}
+
+.os-cats__tile::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background-image: var(--grain);
+	background-size: 240px 240px;
+	opacity: 0.18;
+}
+
+.os-cats__link {
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	height: 100%;
+	padding: clamp(1rem, 2.5vw, 2rem);
+	color: var(--paper);
+	text-decoration: none;
+	transition: background-color 0.3s ease;
+}
+
+.os-cats__link:hover,
+.os-cats__link:focus-visible {
+	background-color: rgba(4, 119, 247, 0.18);
+	color: var(--paper);
+}
+
+.os-cats__link:focus-visible {
+	outline-offset: -4px;
+}
+
+.os-cats__name {
+	font-family: var(--font-display);
+	font-size: clamp(1.75rem, 3.6vw, 3.25rem);
+	line-height: 0.95;
+	text-transform: uppercase;
+}
+
+.os-cats__count {
+	margin-top: 0.5rem;
+	color: var(--paper-muted);
+	font-size: var(--fs-small);
+}
+
+@media (min-width: 900px) {
+
+	.os-cats__grid {
+		grid-template-columns: repeat(4, 1fr);
+	}
+
+	.os-cats__tile {
+		aspect-ratio: 3 / 4;
+	}
+}
+
+/* ---------- [5] Story / About us ---------- */
+
+/*
+ * One scene: the photo melts into the page and the text runs over its faded edge.
+ * Section background drifts ink -> navy -> ink, so there are no visible edges.
+ */
+.os-story {
+	--story-top: calc(var(--wp-admin--admin-bar--height, 0px) + var(--header-h));
+	position: relative;
+	isolation: isolate;
+	padding: clamp(1rem, 3vw, 2.5rem) 0 var(--section);
+	background:
+		linear-gradient(180deg, var(--ink) 0%, rgba(6, 24, 95, 0.45) 38%, rgba(6, 24, 95, 0.45) 64%, var(--ink) 100%),
+		var(--ink);
+}
+
+/* Grain over the section background only; photo and text are painted above it. */
+.os-story::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background-image: var(--grain);
+	background-size: 240px 240px;
+	opacity: 0.09;
+	pointer-events: none;
+}
+
+.os-story__scene {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+}
+
+.os-story__media {
+	position: relative;
+}
+
+/* Blue room light leaking into the page (behind the photo). */
+.os-story__glow {
+	position: absolute;
+	inset: 10% -20% 10% 0;
+	z-index: -1;
+	background: radial-gradient(closest-side, rgba(4, 119, 247, 0.26), rgba(4, 119, 247, 0));
+	pointer-events: none;
+}
+
+/* No border, no radius: edges dissolve into --ink through the mask. */
+.os-story__frame {
+	position: relative;
+	margin: 0;
+	overflow: hidden;
+	-webkit-mask-image: linear-gradient(180deg, #000 45%, transparent 100%);
+	mask-image: linear-gradient(180deg, #000 45%, transparent 100%);
+}
+
+.os-story__img {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 4 / 5;
+	object-fit: cover;
+	object-position: 40% 50%;
+	transform-origin: 40% 50%;
+}
+
+/* Darkens the photo on scroll (opacity animated in home.js). */
+.os-story__shade {
+	position: absolute;
+	inset: 0;
+	background: var(--ink);
+	opacity: 0;
+	pointer-events: none;
+}
+
+/* Mobile: text starts over the faded bottom of the photo. */
+.os-story__content {
+	position: relative;
+	z-index: 1;
+	margin-top: -32vw;
+	padding: 0 var(--gutter);
+}
+
+/* Dark scrim under the text where it overlaps the photo (keeps AA contrast). */
+.os-story__content::before {
+	content: "";
+	position: absolute;
+	inset: -3rem 0 auto;
+	z-index: -1;
+	height: 60vw;
+	background: linear-gradient(180deg, rgba(14, 14, 19, 0) 0%, rgba(14, 14, 19, 0.75) 45%, rgba(14, 14, 19, 0) 100%);
+	pointer-events: none;
+}
+
+.os-story__eyebrow {
+	margin: 0 0 1.5rem;
+	font-family: var(--font-body);
+	font-size: 0.9375rem;
+	font-weight: 600;
+	letter-spacing: 0.18em;
+	line-height: 1.4;
+	text-transform: uppercase;
+	color: var(--ice);
+}
+
+.os-story__prose {
+	max-width: 50ch;
+	margin: 0 0 2rem;
+	font-size: clamp(1.125rem, 1rem + 0.4vw, 1.375rem);
+	line-height: 1.6;
+	color: rgba(242, 242, 240, 0.86);
+}
+
+.os-story__line {
+	display: block;
+}
+
+.os-story__line + .os-story__line {
+	margin-top: 0.6em;
+}
+
+/* Three beats: one big line per (almost) full screen. */
+.os-story__beat {
+	display: flex;
+	align-items: center;
+	min-height: 70vh;
+	max-width: none;
+	margin: 0;
+}
+
+.os-story__beat-text {
+	display: block;
+	font-family: var(--font-display);
+	font-size: 12vw;
+	line-height: 0.95;
+	text-transform: uppercase;
+	color: var(--paper);
+}
+
+/* The brand line across the full width; the sticky photo is released above it. */
+.os-story__slogan {
+	position: relative;
+	z-index: 1;
+	max-width: none;
+	margin: clamp(3rem, 8vw, 7rem) 0 0;
+	padding: 0 var(--gutter);
+	font-family: var(--font-display);
+	font-size: clamp(3rem, 10vw, 11rem);
+	line-height: 0.95;
+	text-align: center;
+	text-transform: uppercase;
+}
+
+.os-story__slogan .script {
+	display: inline-block;
+	padding: 0 0.05em;
+	font-size: 0.62em;
+	line-height: 1;
+	color: var(--ice);
+	transform: translateY(-0.1em);
+}
+
+/* Desktop: photo is the left ~55%, full-bleed and sticky; text starts before it ends. */
+@media (min-width: 900px) {
+
+	.os-story__scene {
+		grid-template-columns: 45vw 10vw minmax(0, 1fr);
+	}
+
+	.os-story__media {
+		position: sticky;
+		top: var(--story-top);
+		grid-row: 1;
+		grid-column: 1 / 3;
+		align-self: start;
+		height: calc(100vh - var(--story-top));
+	}
+
+	.os-story__frame {
+		height: 100%;
+		-webkit-mask-image:
+			linear-gradient(90deg, #000 50%, transparent 100%),
+			linear-gradient(180deg, transparent 0%, #000 16%, #000 84%, transparent 100%);
+		-webkit-mask-composite: source-in;
+		mask-image:
+			linear-gradient(90deg, #000 50%, transparent 100%),
+			linear-gradient(180deg, transparent 0%, #000 16%, #000 84%, transparent 100%);
+		mask-composite: intersect;
+	}
+
+	.os-story__img {
+		height: 100%;
+		aspect-ratio: auto;
+	}
+
+	.os-story__content {
+		grid-row: 1;
+		grid-column: 2 / 4;
+		margin-top: 0;
+		padding: 22vh var(--gutter) 12vh 0;
+	}
+
+	/* Scrim only across the overlap with the photo's faded edge. */
+	.os-story__content::before {
+		inset: 0 auto 0 -4rem;
+		width: calc(10vw + 12rem);
+		height: auto;
+		background: linear-gradient(90deg, rgba(14, 14, 19, 0) 0%, rgba(14, 14, 19, 0.7) 4rem, rgba(14, 14, 19, 0.7) 10vw, rgba(14, 14, 19, 0) 100%);
+	}
+
+	.os-story__beat {
+		min-height: 85vh;
+	}
+
+	.os-story__beat-text {
+		font-size: clamp(3rem, 7vw, 8rem);
+	}
+}
+
+/* Reduced motion: no sticky photo (zoom and reveals are skipped in home.js). */
+@media (prefers-reduced-motion: reduce) {
+
+	.os-story__media {
+		position: relative;
+		top: auto;
+	}
+}
+
+/* ---------- [6] Latest kits ---------- */
+
+.os-latest {
+	padding-inline: 0;
+}
+
+.os-latest__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 1rem;
+	max-width: 90rem;
+	margin: 0 auto;
+	padding: 0 var(--gutter);
+}
+
+.os-link-arrow {
+	margin-bottom: clamp(1.5rem, 4vw, 3rem);
+	color: var(--paper);
+	font-weight: 600;
+	text-underline-offset: 0.25em;
+}
+
+.os-link-arrow::after {
+	content: " \2192";
+}
+
+.os-latest__scroller {
+	overflow-x: auto;
+	scroll-snap-type: x mandatory;
+	scroll-padding-inline: var(--gutter);
+	scrollbar-width: thin;
+	scrollbar-color: var(--deep-blue) transparent;
+	-webkit-overflow-scrolling: touch;
+}
+
+.os-latest__scroller:focus-visible {
+	outline-offset: -2px;
+}
+
+.os-latest__row {
+	display: flex;
+	gap: 1.25rem;
+	width: max-content;
+	margin: 0;
+	padding: 0 var(--gutter) 1.25rem;
+	list-style: none;
+}
+
+.os-card {
+	flex: 0 0 clamp(14rem, 68vw, 21rem);
+	max-width: none;
+	scroll-snap-align: start;
+}
+
+.os-card__link {
+	display: block;
+	color: var(--paper);
+	text-decoration: none;
+}
+
+.os-card__cover img {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 1;
+	object-fit: cover;
+}
+
+.os-card__name {
+	display: block;
+	margin-top: 0.9rem;
+	font-family: var(--font-display);
+	font-size: 1.5rem;
+	line-height: 1;
+	text-transform: uppercase;
+}
+
+.os-card__price {
+	display: block;
+	margin-top: 0.35rem;
+	color: var(--paper-muted);
+}
+
+.os-card__link:hover .os-card__name,
+.os-card__link:focus-visible .os-card__name {
+	color: var(--ice);
+}
+
+/* ---------- [7] Newsletter ---------- */
+
+.os-newsletter__inner {
+	max-width: 44rem;
+	margin: 0 auto;
+	text-align: center;
+}
+
+.os-newsletter .os-section__title {
+	margin-bottom: 0.75rem;
+}
+
+.os-newsletter__note {
+	margin: 0 auto 2rem;
+	color: var(--paper-muted);
+}
+
+.os-newsletter__form {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.75rem;
+}
+
+.os-newsletter__input {
+	flex: 1 1 16rem;
+	min-height: 3.25rem;
+	padding: 0 1rem;
+	border: 1px solid var(--line);
+	border-radius: 0;
+	background: var(--surface);
+	color: var(--paper);
+	font: inherit;
+}
+
+.os-newsletter__input:disabled {
+	opacity: 0.6;
+	cursor: not-allowed;
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+	.os-marquee__track {
+		animation: none;
+	}
+}

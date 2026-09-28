@@ -7,17 +7,11 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$overlay_sounds_icon  = get_stylesheet_directory_uri() . '/assets/img/icon-white-';
-$overlay_sounds_cats  = overlay_sounds_get_kit_categories();
-$overlay_sounds_legal = overlay_sounds_get_legal_links();
-$overlay_sounds_wc    = function_exists( 'wc_get_page_permalink' );
-
-// TODO: replace "#" with Veljko's profile URLs.
-$overlay_sounds_social = array(
-	'Instagram' => '#',
-	'YouTube'   => '#',
-	'TikTok'    => '#',
-);
+$overlay_sounds_icon   = get_stylesheet_directory_uri() . '/assets/img/icon-white-';
+$overlay_sounds_cats   = overlay_sounds_get_kit_categories();
+$overlay_sounds_legal  = overlay_sounds_get_legal_links();
+$overlay_sounds_wc     = function_exists( 'wc_get_page_permalink' );
+$overlay_sounds_social = overlay_sounds_get_social_links();
 ?>
 <footer class="os-footer">
 	<div class="os-footer__inner">
@@ -74,8 +68,15 @@ $overlay_sounds_social = array(
 			<nav class="os-footer__col" aria-labelledby="os-footer-social">
 				<h2 id="os-footer-social" class="os-footer__title"><?php esc_html_e( 'Social', 'overlay-sounds-child' ); ?></h2>
 				<ul>
-					<?php foreach ( $overlay_sounds_social as $overlay_sounds_name => $overlay_sounds_url ) : ?>
-						<li><a href="<?php echo esc_url( $overlay_sounds_url ); ?>"><?php echo esc_html( $overlay_sounds_name ); ?></a></li>
+					<?php foreach ( $overlay_sounds_social as $overlay_sounds_link ) : ?>
+						<li>
+							<a
+								href="<?php echo esc_url( $overlay_sounds_link['url'] ); ?>"
+								target="_blank"
+								rel="noopener noreferrer"
+								aria-label="<?php echo esc_attr( sprintf( /* translators: %s: link text, e.g. "Makavel on YouTube". */ __( '%s (opens in a new tab)', 'overlay-sounds-child' ), $overlay_sounds_link['label'] ) ); ?>"
+							><?php echo esc_html( $overlay_sounds_link['label'] ); ?></a>
+						</li>
 					<?php endforeach; ?>
 				</ul>
 			</nav>

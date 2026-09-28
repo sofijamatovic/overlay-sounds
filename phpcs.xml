@@ -27,6 +27,15 @@
 		</properties>
 	</rule>
 
+	<!-- Wraps wp_kses() with an <img>-only allow list (keeps srcset/sizes). -->
+	<rule ref="WordPress.Security.EscapeOutput">
+		<properties>
+			<property name="customEscapingFunctions" type="array">
+				<element value="overlay_sounds_kses_image"/>
+			</property>
+		</properties>
+	</rule>
+
 	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
 		<properties>
 			<property name="prefixes" type="array">

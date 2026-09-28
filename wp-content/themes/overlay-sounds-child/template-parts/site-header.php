@@ -11,7 +11,7 @@
 defined( 'ABSPATH' ) || exit;
 
 $overlay_sounds_icon = get_stylesheet_directory_uri() . '/assets/img/icon-white-';
-$overlay_sounds_cats = overlay_sounds_get_kit_categories();
+$overlay_sounds_kits = overlay_sounds_get_kit_menu_items();
 $overlay_sounds_wc   = function_exists( 'wc_get_page_permalink' );
 ?>
 <header id="os-header" class="os-header<?php echo is_front_page() ? ' is-home' : ''; ?>">
@@ -37,31 +37,65 @@ $overlay_sounds_wc   = function_exists( 'wc_get_page_permalink' );
 			<ul class="os-nav__list">
 				<?php if ( $overlay_sounds_wc ) : ?>
 					<li class="os-nav__item">
-						<a class="os-nav__link" href="<?php echo esc_url( wc_get_page_permalink( 'shop' ) ); ?>"><?php esc_html_e( 'Shop', 'overlay-sounds-child' ); ?></a>
+						<a class="os-nav__link os-nav__link--shop" href="<?php echo esc_url( wc_get_page_permalink( 'shop' ) ); ?>"><?php esc_html_e( 'Shop', 'overlay-sounds-child' ); ?></a>
 					</li>
 				<?php endif; ?>
 
-				<?php if ( $overlay_sounds_cats ) : ?>
+				<?php if ( $overlay_sounds_kits ) : ?>
 					<li class="os-nav__item os-nav__item--kits">
 						<details class="os-kits">
-							<summary class="os-nav__link os-kits__toggle"><?php esc_html_e( 'Kits', 'overlay-sounds-child' ); ?></summary>
-							<ul class="os-kits__list">
-								<?php foreach ( $overlay_sounds_cats as $overlay_sounds_cat ) : ?>
-									<li>
-										<a class="os-kits__link" href="<?php echo esc_url( get_term_link( $overlay_sounds_cat ) ); ?>"><?php echo esc_html( $overlay_sounds_cat->name ); ?></a>
-									</li>
-								<?php endforeach; ?>
-							</ul>
+							<summary class="os-nav__link os-nav__link--line os-kits__toggle"><?php esc_html_e( 'Kits', 'overlay-sounds-child' ); ?></summary>
+							<div class="os-kits__panel">
+								<ul class="os-kits__grid">
+									<?php foreach ( $overlay_sounds_kits as $overlay_sounds_kit ) : ?>
+										<li class="os-kits__card">
+											<a class="os-kits__link" href="<?php echo esc_url( get_term_link( $overlay_sounds_kit['term'] ) ); ?>">
+												<span class="os-kits__cover">
+													<?php
+													if ( $overlay_sounds_kit['image_id'] ) {
+														echo wp_get_attachment_image(
+															$overlay_sounds_kit['image_id'],
+															'woocommerce_thumbnail',
+															false,
+															array(
+																'alt'     => '',
+																'loading' => 'lazy',
+																'sizes'   => '(min-width: 900px) 12rem, 40vw',
+															)
+														);
+													}
+													?>
+												</span>
+												<span class="os-kits__name"><?php echo esc_html( $overlay_sounds_kit['term']->name ); ?></span>
+												<span class="os-kits__count">
+													<?php
+													echo esc_html(
+														sprintf(
+															/* translators: %d: number of kits in the category. */
+															_n( '%d kit', '%d kits', (int) $overlay_sounds_kit['term']->count, 'overlay-sounds-child' ),
+															(int) $overlay_sounds_kit['term']->count
+														)
+													);
+													?>
+												</span>
+											</a>
+										</li>
+									<?php endforeach; ?>
+								</ul>
+								<?php if ( $overlay_sounds_wc ) : ?>
+									<a class="os-kits__all" href="<?php echo esc_url( wc_get_page_permalink( 'shop' ) ); ?>"><?php esc_html_e( 'All kits', 'overlay-sounds-child' ); ?></a>
+								<?php endif; ?>
+							</div>
 						</details>
 					</li>
 				<?php endif; ?>
 
 				<?php if ( $overlay_sounds_wc ) : ?>
 					<li class="os-nav__item">
-						<a class="os-nav__link" href="<?php echo esc_url( wc_get_page_permalink( 'myaccount' ) ); ?>"><?php esc_html_e( 'Account', 'overlay-sounds-child' ); ?></a>
+						<a class="os-nav__link os-nav__link--line" href="<?php echo esc_url( wc_get_page_permalink( 'myaccount' ) ); ?>"><?php esc_html_e( 'Account', 'overlay-sounds-child' ); ?></a>
 					</li>
 					<li class="os-nav__item">
-						<a class="os-nav__link os-cart-link" href="<?php echo esc_url( wc_get_cart_url() ); ?>">
+						<a class="os-nav__link os-nav__link--line os-cart-link" href="<?php echo esc_url( wc_get_cart_url() ); ?>">
 							<?php esc_html_e( 'Cart', 'overlay-sounds-child' ); ?>
 							<?php echo overlay_sounds_cart_count_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped when built. ?>
 						</a>
