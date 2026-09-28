@@ -310,3 +310,228 @@ function overlay_sounds_fill_related( $related, $product_id, $args ) {
 }
 add_filter( 'woocommerce_related_products', 'overlay_sounds_fill_related', 10, 3 );
 add_filter( 'woocommerce_product_related_posts_shuffle', '__return_false' );
+
+/*
+ * ---------------------------------------------------------------------------
+ * Cart, checkout and account: own page headings (no Kadence title banner),
+ * cart item info, order summary panel. WooCommerce block structure is unchanged;
+ * everything goes through filters, block attributes and CSS.
+ * ---------------------------------------------------------------------------
+ */
+
+/**
+ * Hide Kadence's page title banner on cart, checkout and account pages.
+ *
+ * @param mixed $value Stored option value (null when unset).
+ * @return mixed
+ */
+function overlay_sounds_hide_wc_page_title( $value ) {
+	if ( is_cart() || is_checkout() || is_account_page() ) {
+		return false;
+	}
+
+	return $value;
+}
+add_filter( 'theme_mod_page_title', 'overlay_sounds_hide_wc_page_title' );
+
+/**
+ * Page heading markup: Anton title, optional small meta line.
+ *
+ * @param string $title Title (plain text).
+ * @param string $meta  Optional meta HTML (already escaped).
+ * @return string
+ */
+function overlay_sounds_page_heading( $title, $meta = '' ) {
+	return '<header class="os-page-head"><h1 class="os-page-head__title">' . esc_html( $title ) . '</h1>' . $meta . '</header>';
+}
+
+/**
+ * "1 kit" / "3 kits" line under the cart title. cart.js keeps it in sync when items
+ * are removed (it reads the singular/plural formats from the data attributes).
+ *
+ * @return string
+ */
+function overlay_sounds_cart_count_meta() {
+	$count = WC()->cart ? absint( WC()->cart->get_cart_contents_count() ) : 0;
+
+	return sprintf(
+		'<p class="os-page-head__meta" data-os-cart-count data-singular="%1$s" data-plural="%2$s"%3$s>%4$s</p>',
+		/* translators: %d: number of kits (singular). */
+		esc_attr__( '%d kit', 'overlay-sounds-child' ),
+		/* translators: %d: number of kits (plural). */
+		esc_attr__( '%d kits', 'overlay-sounds-child' ),
+		$count ? '' : ' hidden',
+		/* translators: %d: number of kits in the cart. */
+		esc_html( sprintf( _n( '%d kit', '%d kits', $count, 'overlay-sounds-child' ), $count ) )
+	);
+}
+
+/**
+ * Trust notes under the checkout button in the cart summary (static HTML;
+ * the Cart block renders non-block markup as is).
+ *
+ * @return string
+ */
+function overlay_sounds_cart_assurance() {
+	$items = array(
+		'lock'     => __( 'Secure payment with PayPal', 'overlay-sounds-child' ),
+		'download' => __( 'Instant download after payment', 'overlay-sounds-child' ),
+		'account'  => __( 'Access your kits from your account anytime', 'overlay-sounds-child' ),
+	);
+	$icons = array(
+		'lock'     => '<path d="M7 11V8a5 5 0 0 1 10 0v3"/><rect x="5" y="11" width="14" height="10" rx="2"/>',
+		'download' => '<path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/>',
+		'account'  => '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+	);
+
+	$html = '<ul class="os-assurance">';
+	foreach ( $items as $key => $text ) {
+		$html .= '<li><svg class="os-assurance__icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">' . $icons[ $key ] . '</svg><span>' . esc_html( $text ) . '</span></li>';
+	}
+
+	return $html . '</ul>';
+}
+
+/**
+ * Add our headings to the Cart and Checkout blocks and the trust notes after the
+ * cart's checkout button.
+ *
+ * @param string $content Rendered block HTML.
+ * @param array  $block   Parsed block.
+ * @return string
+ */
+function overlay_sounds_render_wc_blocks( $content, $block ) {
+	switch ( $block['blockName'] ) {
+		case 'woocommerce/cart':
+			return overlay_sounds_page_heading( __( 'Your cart', 'overlay-sounds-child' ), overlay_sounds_cart_count_meta() ) . $content;
+		case 'woocommerce/checkout':
+			return overlay_sounds_page_heading( __( 'Checkout', 'overlay-sounds-child' ) ) . $content;
+		case 'woocommerce/proceed-to-checkout-block':
+			return $content . overlay_sounds_cart_assurance();
+	}
+
+	return $content;
+}
+add_filter( 'render_block', 'overlay_sounds_render_wc_blocks', 20, 2 );
+
+/**
+ * Cart summary heading "Order summary" (block attribute; WooCommerce turns it into
+ * data-content). Only when the owner has not set their own heading in the editor.
+ *
+ * @param array $parsed_block Parsed block.
+ * @return array
+ */
+function overlay_sounds_wc_block_attributes( $parsed_block ) {
+	if ( 'woocommerce/cart-order-summary-heading-block' === $parsed_block['blockName'] && empty( $parsed_block['attrs']['content'] ) ) {
+		$parsed_block['attrs']['content'] = __( 'Order summary', 'overlay-sounds-child' );
+	}
+
+	return $parsed_block;
+}
+add_filter( 'render_block_data', 'overlay_sounds_wc_block_attributes' );
+
+/**
+ * My account heading (classic shortcode page).
+ *
+ * @param string $content Page content.
+ * @return string
+ */
+function overlay_sounds_account_heading( $content ) {
+	if ( is_account_page() && in_the_loop() && is_main_query() ) {
+		return overlay_sounds_page_heading( __( 'My account', 'overlay-sounds-child' ) ) . $content;
+	}
+
+	return $content;
+}
+add_filter( 'the_content', 'overlay_sounds_account_heading', 5 );
+
+/**
+ * Cart/checkout line items: category and delivery note instead of the long description.
+ *
+ * @param array $item_data Item data rows.
+ * @param array $cart_item Cart item.
+ * @return array
+ */
+function overlay_sounds_cart_item_data( $item_data, $cart_item ) {
+	$product = isset( $cart_item['data'] ) ? $cart_item['data'] : null;
+	if ( ! $product instanceof WC_Product ) {
+		return $item_data;
+	}
+
+	$category = overlay_sounds_product_category_name( $product );
+	if ( $category ) {
+		$item_data[] = array(
+			'key'   => __( 'Category', 'overlay-sounds-child' ),
+			'value' => $category,
+		);
+	}
+
+	if ( $product->is_downloadable() ) {
+		$item_data[] = array(
+			'key'   => __( 'Delivery', 'overlay-sounds-child' ),
+			'value' => __( 'Digital download, instant access after payment', 'overlay-sounds-child' ),
+		);
+	}
+
+	return $item_data;
+}
+add_filter( 'woocommerce_get_item_data', 'overlay_sounds_cart_item_data', 10, 2 );
+
+/**
+ * Cart/checkout script: "Go to checkout" label and the live kit count.
+ */
+function overlay_sounds_enqueue_cart() {
+	if ( ! is_cart() && ! is_checkout() ) {
+		return;
+	}
+
+	wp_enqueue_script(
+		'overlay-sounds-cart',
+		get_stylesheet_directory_uri() . '/assets/js/cart.js',
+		array( 'wp-data', 'wc-blocks-checkout', 'wc-blocks-data-store' ),
+		overlay_sounds_asset_version( 'assets/js/cart.js' ),
+		true
+	);
+	wp_localize_script(
+		'overlay-sounds-cart',
+		'overlaySoundsCart',
+		array(
+			'checkoutLabel' => __( 'Go to checkout', 'overlay-sounds-child' ),
+		)
+	);
+}
+add_action( 'wp_enqueue_scripts', 'overlay_sounds_enqueue_cart', 30 );
+
+/**
+ * Login/register headings on My account (guests only): "Log in" and "Create account".
+ * The register button shares the "Register" string, so it reads "Create account" too;
+ * WooCommerce checks the field name, not the button text.
+ */
+function overlay_sounds_account_form_strings() {
+	if ( is_account_page() && ! is_user_logged_in() ) {
+		add_filter( 'gettext', 'overlay_sounds_account_gettext', 10, 3 );
+	}
+}
+add_action( 'template_redirect', 'overlay_sounds_account_form_strings' );
+
+/**
+ * Replace the two WooCommerce form headings.
+ *
+ * @param string $translation Translated text.
+ * @param string $text        Original text.
+ * @param string $domain      Text domain.
+ * @return string
+ */
+function overlay_sounds_account_gettext( $translation, $text, $domain ) {
+	if ( 'woocommerce' !== $domain ) {
+		return $translation;
+	}
+	if ( 'Login' === $text ) {
+		return __( 'Log in', 'overlay-sounds-child' );
+	}
+	if ( 'Register' === $text ) {
+		return __( 'Create account', 'overlay-sounds-child' );
+	}
+
+	return $translation;
+}

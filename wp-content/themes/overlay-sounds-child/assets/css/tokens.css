@@ -12,14 +12,6 @@
 }
 
 @font-face {
-	font-family: "Pinyon Script";
-	src: url("../fonts/PinyonScript-Regular.woff2") format("woff2");
-	font-weight: 400;
-	font-style: normal;
-	font-display: swap;
-}
-
-@font-face {
 	font-family: "Archivo";
 	src: url("../fonts/Archivo-Variable.woff2") format("woff2");
 	font-weight: 400 700;
@@ -44,7 +36,6 @@
 
 	/* Font stacks. */
 	--font-display: "Anton", "Impact", "Arial Narrow", sans-serif;
-	--font-script: "Pinyon Script", "Snell Roundhand", cursive;
 	--font-body: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
 
 	/* Fluid type scale. */

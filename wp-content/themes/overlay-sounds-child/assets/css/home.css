@@ -26,43 +26,6 @@
 	color: var(--paper-muted);
 }
 
-.os-btn,
-.os-home .button {
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	padding: 1rem 1.9rem;
-	border: 0;
-	border-radius: 0;
-	background: var(--deep-blue);
-	color: var(--paper);
-	font-family: var(--font-body);
-	font-size: 0.9375rem;
-	font-weight: 600;
-	letter-spacing: 0.08em;
-	text-decoration: none;
-	text-transform: uppercase;
-	box-shadow: 0 0 2.5rem rgba(4, 119, 247, 0.35);
-	cursor: pointer;
-	transition: background-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.os-btn:hover,
-.os-btn:focus-visible,
-.os-home .button:hover,
-.os-home .button:focus-visible {
-	background: var(--deep-blue-dark);
-	color: var(--paper);
-	box-shadow: 0 0 3.5rem rgba(4, 119, 247, 0.55);
-}
-
-.os-btn:disabled {
-	opacity: 0.55;
-	box-shadow: none;
-	cursor: not-allowed;
-}
-
-
 /* ---------- [1] Hero ---------- */
 
 .os-hero {
@@ -90,6 +53,20 @@
 		radial-gradient(120% 70% at 70% -5%, rgba(216, 235, 248, 0.9) 0%, rgba(216, 235, 248, 0) 55%),
 		radial-gradient(80% 60% at 15% 50%, rgba(4, 119, 247, 0.95) 0%, rgba(4, 119, 247, 0) 70%),
 		linear-gradient(180deg, var(--deep-blue) 0%, var(--navy) 58%, var(--ink) 100%);
+}
+
+/*
+ * Top of the hero is the lightest part of the image: a dark band behind the header keeps
+ * the logo and links at AA (65% --ink over pure white = 5.4:1), then fades out.
+ */
+.os-hero__bg::before {
+	content: "";
+	position: absolute;
+	inset: 0 0 auto;
+	z-index: 1;
+	height: calc(var(--header-h) * 2.6);
+	background: linear-gradient(180deg, rgba(14, 14, 19, 0.65) 0%, rgba(14, 14, 19, 0.65) 38%, rgba(14, 14, 19, 0) 100%);
+	pointer-events: none;
 }
 
 .os-hero__img {
@@ -126,16 +103,6 @@
 
 .os-hero__title-inner {
 	display: inline-block;
-}
-
-.os-hero__title .script {
-	display: inline-block;
-	padding: 0 0.04em;
-	font-size: 0.62em;
-	line-height: 1;
-	color: var(--paper);
-	text-shadow: 0.03em 0.08em 0.12em rgba(0, 0, 0, 0.35);
-	transform: translateY(-0.12em);
 }
 
 .os-hero__cta {
@@ -510,15 +477,6 @@
 	line-height: 0.95;
 	text-align: center;
 	text-transform: uppercase;
-}
-
-.os-story__slogan .script {
-	display: inline-block;
-	padding: 0 0.05em;
-	font-size: 0.62em;
-	line-height: 1;
-	color: var(--ice);
-	transform: translateY(-0.1em);
 }
 
 /* Desktop: photo is the left ~55%, full-bleed and sticky; text starts before it ends. */

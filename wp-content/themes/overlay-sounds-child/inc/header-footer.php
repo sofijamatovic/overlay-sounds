@@ -250,23 +250,50 @@ add_filter( 'woocommerce_add_to_cart_fragments', 'overlay_sounds_cart_fragment' 
 /**
  * Social profiles (footer). External links open in a new tab.
  *
- * @return array[] List of [ 'label' => string, 'url' => string ].
+ * `label` is the full name (used in aria-label), `short` the visible text,
+ * `icon` a key for overlay_sounds_social_icon().
+ *
+ * @return array[] List of [ 'label', 'short', 'url', 'icon' ].
  */
 function overlay_sounds_get_social_links() {
 	return array(
 		array(
 			'label' => __( 'Overlay Sounds on Instagram', 'overlay-sounds-child' ),
+			'short' => '@overlaysounds',
 			'url'   => 'https://www.instagram.com/overlaysounds/',
+			'icon'  => 'instagram',
 		),
 		array(
 			'label' => __( 'Makavel on Instagram', 'overlay-sounds-child' ),
+			'short' => '@prodmakavel',
 			'url'   => 'https://www.instagram.com/prodmakavel/',
+			'icon'  => 'instagram',
 		),
 		array(
 			'label' => __( 'Makavel on YouTube', 'overlay-sounds-child' ),
+			'short' => __( 'YouTube', 'overlay-sounds-child' ),
 			'url'   => 'https://www.youtube.com/@prod.makavel',
+			'icon'  => 'youtube',
 		),
 	);
+}
+
+/**
+ * Inline social icon (Tabler Icons, MIT license; paths copied, no CDN).
+ *
+ * @param string $name Icon key: instagram|youtube.
+ * @return string SVG markup (static, decorative).
+ */
+function overlay_sounds_social_icon( $name ) {
+	$paths = array(
+		'instagram' => '<path d="M4 8a4 4 0 0 1 4 -4h8a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-8a4 4 0 0 1 -4 -4z"/><path d="M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"/><path d="M16.5 7.5v.01"/>',
+		'youtube'   => '<path d="M2 8a4 4 0 0 1 4 -4h12a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-12a4 4 0 0 1 -4 -4v-8z"/><path d="M10 9l5 3l-5 3z"/>',
+	);
+	if ( ! isset( $paths[ $name ] ) ) {
+		return '';
+	}
+
+	return '<svg class="os-social__icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' . $paths[ $name ] . '</svg>';
 }
 
 /**

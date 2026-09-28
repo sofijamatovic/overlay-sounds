@@ -42,13 +42,20 @@ Rules:
 
 Two families, clearly distinct, as in `hero-2`:
 - **Display:** heavy condensed grotesk, uppercase, tight tracking. Headlines, kit names, prices.
-- **Script accent:** formal script, used ONLY for the single connecting word in brand lines
-  (e.g. "BUILT *Between* SOUNDS"). Never for UI, buttons or body text. Max once per screen.
+- **Script accent:** the word "Between" in brand lines (e.g. "BUILT *Between* SOUNDS") is
+  Veljko's own lettering, used as an SVG (`assets/img/between.svg`), not a font. The real word
+  stays in the HTML (visually hidden); the SVG is `aria-hidden` and follows the headline's
+  animation. Never for UI, buttons or body text. Max once per screen.
 - **Body/UI:** plain, readable sans (regular/medium), sentence case.
 
-Fonts: ask the owner which fonts Veljko used in the hero files and whether he has a web license.
-Until then use free fonts (self-hosted in the theme, never loaded from Google's CDN):
-Display `Anton`, Script `Pinyon Script`, Body `Archivo`.
+Fonts (self-hosted in the theme, never loaded from a CDN):
+- Display: `Anton` for now. Veljko's display font is **Humane**; switch once the font files
+  are in the repo and its license is confirmed (see docs/pre-launch.md). Humane must be used
+  unmodified: original `.otf` files, `format('opentype')`, no woff2 conversion or subsetting,
+  license text kept next to the files (`LICENSE-Humane.txt`). Humane is narrower and taller than
+  Anton, so the type scale must be re-tuned when switching.
+- Script: none (see above; Pinyon Script was removed).
+- Body/UI: `Archivo`.
 
 Type scale (fluid with `clamp()`): display up to ~12vw on the hero, section titles ~6vw,
 body 16–18px, line length under 70 characters.
@@ -64,7 +71,8 @@ or a small tiled WebP), `pointer-events: none`, low opacity. Never over product 
 - One orchestrated moment on load (hero), then scroll-driven storytelling. No generic
   fade-up on every section, no hover animation on everything.
 - `prefers-reduced-motion: reduce` → no scroll effects, content shown immediately.
-- Animate only `transform` and `opacity` (and `filter: blur` on the hero only).
+- Animate only `transform` and `opacity` (and `filter: blur` on the hero and, once, on the
+  footer brand line, which closes the page in the same language as the hero).
 - Everything must work and be readable with JavaScript disabled.
 
 ## Home page (`front-page.php`)
@@ -82,7 +90,10 @@ or a small tiled WebP), `pointer-events: none`, low opacity. Never over product 
 [5] STORY           short text revealed line by line on scroll (who Veljko is, his sound)
 [6] LATEST KITS     horizontal row of the newest products, drag/scroll on mobile
 [7] NEWSLETTER      one field + button
-[8] FOOTER          icon, socials, legal links (Terms, Refund policy, Privacy)
+[8] FOOTER          the finale: starts on ink, hero light rising from the bottom (flipped),
+                    one row (icon | links | social icons), brand line across the full width
+                    (sharpens from blur once), thin bar (copyright, legal, back to top).
+                    Other pages use the same footer with a smaller brand line.
 ```
 
 Content source: products, prices and featured kit always come from WooCommerce (no hardcoding).
@@ -102,7 +113,11 @@ editable fields the shop manager can change.
 
 Put optimized files in `wp-content/themes/overlay-sounds-child/assets/img/`:
 - Hero backgrounds as WebP (max ~300 KB each), with the text as real HTML text, not baked in.
-- Logo and icon as SVG (ask Veljko for vector files); PNG only as fallback.
+- Icon as SVG from Veljko (`icon-white.svg`, `icon-black.svg`), metadata (C2PA manifest) removed.
+  Header and footer use the white icon; favicons are generated from it (adaptive `favicon.svg`,
+  `favicon-32.png`, `apple-touch-icon.png`) unless a Site Icon is set in the Customizer.
+- "Between" lettering as SVG (`between.svg`). Wordmark SVG still to come; the header uses
+  "OVERLAY SOUNDS" in the display font meanwhile.
 - Product covers are uploaded through WooCommerce, not stored in the theme.
 
 Placeholders: use generated covers (e.g. gradient + kit name in the display font) for test

@@ -21,8 +21,15 @@ To update: download the new tarball from the npm registry, verify its integrity,
 |------------------------------|---------------|---------------------------------------------|--------------------|
 | `Anton-Regular.woff2`        | Anton         | `ofl/anton/Anton-Regular.ttf`               | `OFL-Anton.txt`    |
 | `Anton-Regular.ttf`          | Anton         | same file, unmodified (used by PHP GD only) | `OFL-Anton.txt`    |
-| `PinyonScript-Regular.woff2` | Pinyon Script | `ofl/pinyonscript/PinyonScript-Regular.ttf` | `OFL-PinyonScript.txt` |
 | `Archivo-Variable.woff2`     | Archivo       | `ofl/archivo/Archivo[wdth,wght].ttf`        | `OFL-Archivo.txt`  |
+
+Pinyon Script was removed: the script word "between" is Veljko's SVG lettering (`../img/between.svg`).
 
 Converted with fontTools 4.64.0 + brotli: subset to Latin + Latin Extended-A (incl. č ć đ š ž),
 general punctuation, € and ™. Archivo pinned to `wdth=100` with the `wght` axis kept at 400–700.
+
+## Icons
+
+Social icons in the footer (`instagram`, `brand-youtube`) are SVG paths copied from
+Tabler Icons (https://tabler.io/icons, MIT license), inlined in
+`inc/header-footer.php` (`overlay_sounds_social_icon()`); nothing is loaded from a CDN.

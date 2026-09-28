@@ -33,13 +33,13 @@ $overlay_sounds_bg   = overlay_sounds_hero_bg();
 		<h1 id="os-hero-title" class="os-hero__title">
 			<span class="os-hero__title-inner">
 				<?php esc_html_e( 'Built', 'overlay-sounds-child' ); ?>
-				<span class="script"><?php esc_html_e( 'Between', 'overlay-sounds-child' ); ?></span>
+				<?php echo overlay_sounds_between(); ?>
 				<?php esc_html_e( 'Sounds', 'overlay-sounds-child' ); ?>
 			</span>
 		</h1>
 
 		<p class="os-hero__cta">
-			<a class="os-btn" href="<?php echo esc_url( $overlay_sounds_shop ); ?>"><?php esc_html_e( 'Shop kits', 'overlay-sounds-child' ); ?></a>
+			<a class="os-btn os-btn--glass" href="<?php echo esc_url( $overlay_sounds_shop ); ?>"><?php echo overlay_sounds_brand_button_label( __( 'Shop kits', 'overlay-sounds-child' ) ); ?></a>
 		</p>
 	</div>
 </section>

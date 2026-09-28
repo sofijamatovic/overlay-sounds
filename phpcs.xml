@@ -33,6 +33,12 @@
 			<property name="customEscapingFunctions" type="array">
 				<element value="overlay_sounds_kses_image"/>
 			</property>
+			<!-- Return values are built with esc_html() inside the helper. -->
+			<property name="customAutoEscapedFunctions" type="array">
+				<element value="overlay_sounds_brand_button_label"/>
+				<element value="overlay_sounds_between"/>
+				<element value="overlay_sounds_social_icon"/>
+			</property>
 		</properties>
 	</rule>
 

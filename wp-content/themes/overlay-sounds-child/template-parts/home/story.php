@@ -79,7 +79,7 @@ $overlay_sounds_photo = get_stylesheet_directory_uri() . '/assets/img/about-maka
 
 	<p class="os-story__slogan">
 		<?php esc_html_e( 'Built', 'overlay-sounds-child' ); ?>
-		<span class="script"><?php esc_html_e( 'Between', 'overlay-sounds-child' ); ?></span>
+		<?php echo overlay_sounds_between(); ?>
 		<?php esc_html_e( 'Sounds', 'overlay-sounds-child' ); ?>
 	</p>
 </section>

@@ -18,7 +18,7 @@ defined( 'ABSPATH' ) || exit;
 		<form class="os-newsletter__form" aria-describedby="os-newsletter-note">
 			<label class="screen-reader-text" for="os-newsletter-email"><?php esc_html_e( 'Email address', 'overlay-sounds-child' ); ?></label>
 			<input id="os-newsletter-email" class="os-newsletter__input" type="email" placeholder="<?php esc_attr_e( 'your@email.com', 'overlay-sounds-child' ); ?>" disabled>
-			<button class="os-btn" type="submit" disabled><?php esc_html_e( 'Coming soon', 'overlay-sounds-child' ); ?></button>
+			<button class="os-btn os-btn--glass" type="submit" disabled><?php echo overlay_sounds_brand_button_label( __( 'Coming soon', 'overlay-sounds-child' ) ); ?></button>
 		</form>
 	</div>
 </section>
