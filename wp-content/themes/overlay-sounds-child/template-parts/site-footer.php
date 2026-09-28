@@ -39,7 +39,7 @@ $overlay_sounds_social = overlay_sounds_get_social_links();
 					<ul>
 						<li><a href="<?php echo esc_url( wc_get_page_permalink( 'shop' ) ); ?>"><?php esc_html_e( 'All kits', 'overlay-sounds-child' ); ?></a></li>
 						<?php foreach ( $overlay_sounds_cats as $overlay_sounds_cat ) : ?>
-							<li><a href="<?php echo esc_url( get_term_link( $overlay_sounds_cat ) ); ?>"><?php echo esc_html( $overlay_sounds_cat->name ); ?></a></li>
+							<li><a href="<?php echo esc_url( overlay_sounds_term_url( $overlay_sounds_cat ) ); ?>"><?php echo esc_html( $overlay_sounds_cat->name ); ?></a></li>
 						<?php endforeach; ?>
 					</ul>
 				</nav>

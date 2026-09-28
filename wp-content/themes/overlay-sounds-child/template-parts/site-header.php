@@ -49,7 +49,7 @@ $overlay_sounds_wc   = function_exists( 'wc_get_page_permalink' );
 								<ul class="os-kits__grid">
 									<?php foreach ( $overlay_sounds_kits as $overlay_sounds_kit ) : ?>
 										<li class="os-kits__card">
-											<a class="os-kits__link" href="<?php echo esc_url( get_term_link( $overlay_sounds_kit['term'] ) ); ?>">
+											<a class="os-kits__link" href="<?php echo esc_url( overlay_sounds_term_url( $overlay_sounds_kit['term'] ) ); ?>">
 												<span class="os-kits__cover">
 													<?php
 													if ( $overlay_sounds_kit['image_id'] ) {

@@ -96,6 +96,16 @@ function overlay_sounds_get_kit_categories() {
 		return array();
 	}
 
+	// Drop terms without a valid link, so templates never pass a WP_Error to esc_url().
+	$terms = array_values(
+		array_filter(
+			$terms,
+			static function ( $term ) {
+				return '' !== overlay_sounds_term_url( $term );
+			}
+		)
+	);
+
 	$order = array( 'drum-kits', 'multi-kits', 'loop-kits', 'free-kits' );
 	usort(
 		$terms,
@@ -110,6 +120,18 @@ function overlay_sounds_get_kit_categories() {
 	);
 
 	return $terms;
+}
+
+/**
+ * URL of a term, or '' if WordPress returns an error (callers skip the link then).
+ *
+ * @param WP_Term $term Term.
+ * @return string
+ */
+function overlay_sounds_term_url( $term ) {
+	$url = get_term_link( $term );
+
+	return is_wp_error( $url ) ? '' : $url;
 }
 
 /**
@@ -164,11 +186,22 @@ function overlay_sounds_get_kit_menu_items() {
 function overlay_sounds_flush_kit_menu_cache() {
 	delete_transient( 'overlay_sounds_kit_menu_covers' );
 }
+
+/**
+ * Clear the Kits menu cache when a product (not any post) is trashed, restored or deleted.
+ *
+ * @param int $post_id Post ID.
+ */
+function overlay_sounds_flush_kit_menu_cache_for_product( $post_id ) {
+	if ( 'product' === get_post_type( $post_id ) ) {
+		overlay_sounds_flush_kit_menu_cache();
+	}
+}
 add_action( 'save_post_product', 'overlay_sounds_flush_kit_menu_cache' );
 add_action( 'woocommerce_update_product', 'overlay_sounds_flush_kit_menu_cache' );
-add_action( 'trashed_post', 'overlay_sounds_flush_kit_menu_cache' );
-add_action( 'untrashed_post', 'overlay_sounds_flush_kit_menu_cache' );
-add_action( 'deleted_post', 'overlay_sounds_flush_kit_menu_cache' );
+add_action( 'trashed_post', 'overlay_sounds_flush_kit_menu_cache_for_product' );
+add_action( 'untrashed_post', 'overlay_sounds_flush_kit_menu_cache_for_product' );
+add_action( 'before_delete_post', 'overlay_sounds_flush_kit_menu_cache_for_product' );
 add_action( 'created_product_cat', 'overlay_sounds_flush_kit_menu_cache' );
 add_action( 'edited_product_cat', 'overlay_sounds_flush_kit_menu_cache' );
 add_action( 'delete_product_cat', 'overlay_sounds_flush_kit_menu_cache' );

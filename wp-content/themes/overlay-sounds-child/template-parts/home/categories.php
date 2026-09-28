@@ -20,7 +20,7 @@ if ( ! $overlay_sounds_cats ) {
 		<ul class="os-cats__grid">
 			<?php foreach ( $overlay_sounds_cats as $overlay_sounds_index => $overlay_sounds_cat ) : ?>
 				<li class="os-cats__tile" style="--i: <?php echo absint( $overlay_sounds_index ); ?>">
-					<a class="os-cats__link" href="<?php echo esc_url( get_term_link( $overlay_sounds_cat ) ); ?>">
+					<a class="os-cats__link" href="<?php echo esc_url( overlay_sounds_term_url( $overlay_sounds_cat ) ); ?>">
 						<span class="os-cats__name"><?php echo esc_html( $overlay_sounds_cat->name ); ?></span>
 						<span class="os-cats__count">
 							<?php
