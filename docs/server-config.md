@@ -3,6 +3,17 @@
 Server-level rules that are not part of the WordPress code in this repo.
 **Every rule here is mandatory on the production server.** Check this file before every deploy.
 
+## What goes to production
+
+Deploy **only** these two folders:
+
+- `wp-content/themes/overlay-sounds-child/` (without `assets/source/`)
+- `wp-content/plugins/overlay-sounds-core/`
+
+Never upload dev-only files: `vendor/`, `scripts/`, `docs/`, any `.md` file
+(`CLAUDE.md`, `DESIGN.md`, ...), `composer.json`, `composer.lock`, `phpcs.xml`.
+They live in the local web root only because the repo root is the WordPress root.
+
 ## Block direct access to protected downloads (nginx)
 
 WooCommerce stores the files for sale in `wp-content/uploads/woocommerce_uploads/`.
@@ -35,3 +46,44 @@ curl -I https://<domain>/wp-content/uploads/woocommerce_uploads/<year>/<month>/<
 
 Then buy a product as a test customer and confirm the download link from
 My account → Downloads still works.
+
+## Block dev-only files (nginx, local and as a safety net on production)
+
+Locally the repo root is the web root, so dev files are reachable over HTTP and PHP in
+`vendor/` would even execute. Add inside the `server { ... }` block, before the PHP location:
+
+```nginx
+location ^~ /vendor/ {
+    deny all;
+}
+location ^~ /scripts/ {
+    deny all;
+}
+location ^~ /docs/ {
+    deny all;
+}
+location ^~ /wp-content/themes/overlay-sounds-child/assets/source/ {
+    deny all;
+}
+location ~* \.md$ {
+    deny all;
+}
+location ~* ^/(?:composer\.(?:json|lock)|phpcs\.xml(?:\.dist)?)$ {
+    deny all;
+}
+```
+
+On production these files should not exist at all (see "What goes to production");
+keep the rules anyway in case something is uploaded by mistake.
+Dev scripts in `scripts/` must also start with `defined( 'WP_CLI' ) || exit;`.
+
+### Verify
+
+Each of these must return 403 without cookies; home, `/shop/` and `/wp-admin/` must still work:
+
+```sh
+curl -I https://<domain>/CLAUDE.md
+curl -I https://<domain>/composer.json
+curl -I https://<domain>/vendor/squizlabs/php_codesniffer/autoload.php
+curl -I https://<domain>/docs/server-config.md
+```

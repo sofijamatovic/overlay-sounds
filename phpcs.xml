@@ -5,6 +5,7 @@
 	<!-- Only our own code. -->
 	<file>wp-content/themes/overlay-sounds-child</file>
 	<file>wp-content/plugins/overlay-sounds-core</file>
+	<file>scripts</file>
 
 	<exclude-pattern>*/vendor/*</exclude-pattern>
 	<exclude-pattern>*/node_modules/*</exclude-pattern>
@@ -22,6 +23,15 @@
 			<property name="text_domain" type="array">
 				<element value="overlay-sounds-child"/>
 				<element value="overlay-sounds-core"/>
+			</property>
+		</properties>
+	</rule>
+
+	<!-- Wraps wp_kses() with an <img>-only allow list (keeps srcset/sizes). -->
+	<rule ref="WordPress.Security.EscapeOutput">
+		<properties>
+			<property name="customEscapingFunctions" type="array">
+				<element value="overlay_sounds_kses_image"/>
 			</property>
 		</properties>
 	</rule>

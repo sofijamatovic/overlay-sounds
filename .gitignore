@@ -10,7 +10,9 @@
 !/composer.lock
 !/phpcs.xml
 !/docs/
+!/scripts/
 !/CLAUDE.md
+!/DESIGN.md
 
 # wp-content: only the child theme and the custom plugin
 !/wp-content/
@@ -38,6 +40,10 @@
 *.wav
 *.flac
 vendor/
+!/wp-content/themes/overlay-sounds-child/assets/vendor/
 node_modules/
 .DS_Store
 Thumbs.db
+
+# Original design files (large masters); only optimized copies in assets/img are tracked
+/wp-content/themes/overlay-sounds-child/assets/source/
