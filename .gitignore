@@ -9,6 +9,7 @@
 !/composer.json
 !/composer.lock
 !/phpcs.xml
+!/docs/
 !/CLAUDE.md
 
 # wp-content: only the child theme and the custom plugin

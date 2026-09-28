@@ -59,12 +59,15 @@ The owner communicates in Serbian; code, comments and commit messages are in Eng
   `check_ajax_referer()`.
 - Never use `eval()`, `extract()` on request data, or `unserialize()` on user input.
 
-### File uploads (seller audio)
-- Allow only audio types: mp3, wav, flac (check both extension and MIME via `wp_check_filetype_and_ext()`).
-- Enforce a max file size. Reject everything else, especially `.php`, `.phtml`, `.svg`, `.html`.
+### File uploads
+- Only `shop_manager` and `administrator` may upload files.
+- Product files (for sale): `.zip` only (sample packs). They are stored only in the
+  protected `woocommerce_uploads` directory and never linked directly.
+- Public previews: `.mp3` only (short, low-bitrate demos). These are the only audio files
+  allowed in public upload folders.
+- Check both extension and MIME type via `wp_check_filetype_and_ext()`. Enforce a max file size.
+  Reject everything else, especially `.php`, `.phtml`, `.svg`, `.html`.
 - Uploaded files must never be executable; the server must not run PHP from upload folders.
-- Full-quality files are stored only in the protected `woocommerce_uploads` directory.
-- Public previews (short, low-bitrate clips) are the only audio files allowed in public folders.
 
 ### Downloads
 - Downloads require login (`woocommerce_downloads_require_login = yes`).
@@ -72,6 +75,12 @@ The owner communicates in Serbian; code, comments and commit messages are in Eng
   never "Redirect only". Never expose a direct URL to a full-quality file.
 - Downloads are only served to customers with a completed order for that product,
   with download limits/expiry enabled.
+
+## Server configuration
+- Server-level security rules (e.g. nginx deny for `woocommerce_uploads`) live outside the repo
+  and are documented in `docs/server-config.md`.
+- Before any deployment, every rule in `docs/server-config.md` must be applied and verified
+  on the target server (direct file URL must return 403).
 
 ## Security review checklist
 
