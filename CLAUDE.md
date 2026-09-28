@@ -74,7 +74,7 @@ The owner communicates in Serbian; code, comments and commit messages are in Eng
 - WooCommerce download method must be "Force downloads" or "X-Accel-Redirect/X-Sendfile",
   never "Redirect only". Never expose a direct URL to a full-quality file.
 - Downloads are only served to customers with a completed order for that product,
-  with download limits/expiry enabled.
+  with download limits enabled; expiry optional.
 
 ## Server configuration
 - Server-level security rules (e.g. nginx deny for `woocommerce_uploads`) live outside the repo
