@@ -10,6 +10,7 @@
 !/composer.lock
 !/phpcs.xml
 !/docs/
+!/scripts/
 !/CLAUDE.md
 !/DESIGN.md
 

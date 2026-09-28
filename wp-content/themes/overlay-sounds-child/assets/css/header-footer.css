@@ -1,0 +1,407 @@
+/*
+ * Header, mobile menu and footer.
+ * Colors: links on --navy use paper/ice (signal blue on navy is only 4:1).
+ */
+
+:root {
+	--header-h: 68px;
+}
+
+/* Kadence skip link, visible on focus. */
+.skip-link.screen-reader-text:focus {
+	top: 0.5rem;
+	left: 0.5rem;
+	z-index: 100001;
+	padding: 0.75rem 1rem;
+	background: var(--paper);
+	color: var(--ink);
+	font-weight: 600;
+	text-decoration: none;
+}
+
+/* ---------- Header ---------- */
+
+.os-header {
+	position: sticky;
+	top: var(--wp-admin--admin-bar--height, 0px);
+	z-index: 1000;
+	background-color: var(--ink);
+	border-bottom: 1px solid var(--line);
+	transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Home: transparent over the hero until the page is scrolled (JS adds .is-scrolled). */
+.os-header.is-home.os-js:not(.is-scrolled):not(.is-open) {
+	background-color: transparent;
+	border-bottom-color: transparent;
+}
+
+.os-header__inner {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5rem 1.5rem;
+	min-height: var(--header-h);
+	padding: 0 var(--gutter);
+}
+
+.os-brand {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.625rem;
+	color: var(--paper);
+	text-decoration: none;
+}
+
+.os-brand:hover,
+.os-brand:focus-visible {
+	color: var(--paper);
+}
+
+.os-brand__icon {
+	width: 36px;
+	height: 36px;
+}
+
+.os-brand__word {
+	font-family: var(--font-display);
+	font-size: 1.25rem;
+	letter-spacing: 0.02em;
+	line-height: 1;
+	text-transform: uppercase;
+}
+
+.os-nav__list {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.25rem 1.75rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.os-nav__item {
+	position: relative;
+	max-width: none;
+}
+
+.os-nav__link {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	padding: 0.5rem 0;
+	color: var(--paper);
+	font-size: 0.9375rem;
+	font-weight: 500;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.os-nav__link:hover,
+.os-nav__link:focus-visible {
+	color: var(--ice);
+}
+
+/* Kits dropdown (native <details>, works without JS). */
+.os-kits__toggle {
+	list-style: none;
+}
+
+.os-kits__toggle::-webkit-details-marker {
+	display: none;
+}
+
+.os-kits__toggle::after {
+	content: "";
+	width: 0.45em;
+	height: 0.45em;
+	margin-top: -0.2em;
+	border-right: 1.5px solid currentColor;
+	border-bottom: 1.5px solid currentColor;
+	transform: rotate(45deg);
+	transition: transform 0.2s ease;
+}
+
+.os-kits[open] > .os-kits__toggle::after {
+	margin-top: 0.2em;
+	transform: rotate(-135deg);
+}
+
+.os-kits__list {
+	position: absolute;
+	top: 100%;
+	left: -1rem;
+	min-width: 12rem;
+	margin: 0.5rem 0 0;
+	padding: 0.5rem 0;
+	list-style: none;
+	background: var(--surface);
+	border: 1px solid var(--line);
+	box-shadow: 0 1rem 2.5rem rgba(0, 0, 0, 0.5);
+}
+
+.os-kits__link {
+	display: block;
+	padding: 0.6rem 1rem;
+	color: var(--paper);
+	font-size: 0.9375rem;
+	text-decoration: none;
+}
+
+.os-kits__link:hover,
+.os-kits__link:focus-visible {
+	background: var(--navy);
+	color: var(--paper);
+}
+
+.os-cart-count {
+	display: inline-grid;
+	place-items: center;
+	min-width: 1.4rem;
+	height: 1.4rem;
+	padding: 0 0.35rem;
+	border-radius: 999px;
+	background: var(--deep-blue);
+	color: var(--paper);
+	font-size: 0.75rem;
+	font-weight: 600;
+	line-height: 1;
+}
+
+/* Menu toggle (shown by JS on mobile only). */
+.os-nav-toggle {
+	display: none;
+	position: relative;
+	z-index: 2;
+	width: 44px;
+	height: 44px;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	color: var(--paper);
+	cursor: pointer;
+}
+
+.os-nav-toggle:hover,
+.os-nav-toggle:focus {
+	background: transparent;
+	color: var(--paper);
+}
+
+.os-nav-toggle__bars,
+.os-nav-toggle__bars::before,
+.os-nav-toggle__bars::after {
+	position: absolute;
+	left: 10px;
+	width: 24px;
+	height: 2px;
+	background: currentColor;
+	transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.os-nav-toggle__bars {
+	top: 21px;
+}
+
+.os-nav-toggle__bars::before,
+.os-nav-toggle__bars::after {
+	content: "";
+	left: 0;
+}
+
+.os-nav-toggle__bars::before {
+	top: -7px;
+}
+
+.os-nav-toggle__bars::after {
+	top: 7px;
+}
+
+.os-nav-toggle[aria-expanded="true"] .os-nav-toggle__bars {
+	background: transparent;
+}
+
+.os-nav-toggle[aria-expanded="true"] .os-nav-toggle__bars::before {
+	transform: translateY(7px) rotate(45deg);
+}
+
+.os-nav-toggle[aria-expanded="true"] .os-nav-toggle__bars::after {
+	transform: translateY(-7px) rotate(-45deg);
+}
+
+@media (max-width: 899px) {
+
+	/* Without JS: links wrap onto a second row under the logo. */
+	.os-header:not(.os-js) .os-nav {
+		width: 100%;
+		padding-bottom: 0.75rem;
+	}
+
+	.os-header:not(.os-js) .os-nav__list {
+		gap: 0.25rem 1.25rem;
+	}
+
+	/* With JS: full-screen menu. */
+	.os-js .os-nav-toggle {
+		display: block;
+	}
+
+	.os-js .os-nav {
+		position: fixed;
+		inset: 0;
+		top: calc(var(--wp-admin--admin-bar--height, 0px) + var(--header-h));
+		z-index: 1;
+		display: none;
+		overflow-y: auto;
+		padding: 2rem var(--gutter) 3rem;
+		background: var(--ink);
+	}
+
+	.os-js.is-open .os-nav {
+		display: block;
+	}
+
+	.os-js .os-nav__list {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 0.5rem;
+	}
+
+	.os-js .os-nav__link {
+		font-family: var(--font-display);
+		font-size: clamp(2.5rem, 12vw, 4rem);
+		font-weight: 400;
+		line-height: 1.05;
+		text-transform: uppercase;
+	}
+
+	.os-js .os-kits__list {
+		position: static;
+		min-width: 0;
+		margin: 0.25rem 0 0.75rem;
+		padding: 0 0 0 0.25rem;
+		background: none;
+		border: 0;
+		box-shadow: none;
+	}
+
+	.os-js .os-kits__link {
+		padding: 0.4rem 0;
+		color: var(--paper-muted);
+		font-size: 1.25rem;
+	}
+
+	.os-js .os-kits__link:hover,
+	.os-js .os-kits__link:focus-visible {
+		background: none;
+		color: var(--ice);
+	}
+
+	.os-js .os-cart-count {
+		font-family: var(--font-body);
+		font-size: 1rem;
+		min-width: 2rem;
+		height: 2rem;
+	}
+}
+
+/* Scroll lock while the mobile menu is open. */
+html.os-menu-open,
+html.os-menu-open body {
+	overflow: hidden;
+}
+
+/* ---------- Footer ---------- */
+
+.os-footer {
+	background: var(--navy);
+	color: var(--paper);
+}
+
+.os-footer__inner {
+	display: grid;
+	grid-template-columns: minmax(14rem, 1fr) 2fr;
+	gap: 3rem var(--gutter);
+	padding: clamp(3rem, 7vw, 5.5rem) var(--gutter) 3rem;
+}
+
+.os-footer__icon {
+	width: 56px;
+	height: 56px;
+}
+
+.os-footer__slogan {
+	margin: 1.25rem 0 0;
+	font-family: var(--font-display);
+	font-size: clamp(2rem, 4vw, 3.25rem);
+	line-height: 1;
+	text-transform: uppercase;
+}
+
+.os-footer__slogan .script {
+	display: inline-block;
+	margin: 0 0.1em;
+	font-size: 1.15em;
+	line-height: 0.8;
+	color: var(--ice);
+}
+
+.os-footer__cols {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+	gap: 2rem;
+}
+
+.os-footer__title {
+	margin: 0 0 1rem;
+	font-size: 1rem;
+	letter-spacing: 0.06em;
+	color: var(--paper-muted);
+}
+
+.os-footer__col ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.os-footer__col li {
+	margin: 0 0 0.6rem;
+}
+
+.os-footer a {
+	color: var(--paper);
+	text-decoration: none;
+}
+
+.os-footer a:hover,
+.os-footer a:focus-visible {
+	color: var(--ice);
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+
+.os-footer :focus-visible {
+	outline-color: var(--ice);
+}
+
+.os-footer__bar {
+	padding: 1.25rem var(--gutter);
+	border-top: 1px solid rgba(242, 242, 240, 0.18);
+	font-size: var(--fs-small);
+	color: var(--paper-muted);
+}
+
+.os-footer__bar p {
+	margin: 0;
+}
+
+@media (max-width: 767px) {
+
+	.os-footer__inner,
+	.os-footer__cols {
+		grid-template-columns: 1fr;
+	}
+}
