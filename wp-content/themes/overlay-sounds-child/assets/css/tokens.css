@@ -1,0 +1,86 @@
+/*
+ * Design tokens: fonts, colors, type scale (see DESIGN.md).
+ * Fonts are self-hosted; licenses in ../fonts/OFL-*.txt.
+ */
+
+@font-face {
+	font-family: "Anton";
+	src: url("../fonts/Anton-Regular.woff2") format("woff2");
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "Pinyon Script";
+	src: url("../fonts/PinyonScript-Regular.woff2") format("woff2");
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "Archivo";
+	src: url("../fonts/Archivo-Variable.woff2") format("woff2");
+	font-weight: 400 700;
+	font-style: normal;
+	font-display: swap;
+}
+
+:root {
+	/* Colors (sampled from the hero artwork). */
+	--ink: #0e0e13;
+	--navy: #06185f;
+	--signal-blue: #0477f7;
+	--deep-blue: #105cf9;
+	--ice: #d8ebf8;
+	--paper: #f2f2f0;
+
+	/* Derived text/surface colors; all pass WCAG AA on --ink. */
+	--paper-muted: #a9b0bd;
+	--deep-blue-dark: #0a47c9; /* button hover; paper on it is 6.8:1 */
+	--line: rgba(242, 242, 240, 0.14);
+	--surface: #15161c;
+
+	/* Font stacks. */
+	--font-display: "Anton", "Impact", "Arial Narrow", sans-serif;
+	--font-script: "Pinyon Script", "Snell Roundhand", cursive;
+	--font-body: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+	/* Fluid type scale. */
+	--fs-hero: clamp(3.5rem, 12vw, 13rem);
+	--fs-h1: clamp(2.5rem, 6vw, 6.5rem);
+	--fs-h2: clamp(2rem, 4.5vw, 4.5rem);
+	--fs-h3: clamp(1.5rem, 2.8vw, 2.5rem);
+	--fs-h4: clamp(1.25rem, 1.8vw, 1.625rem);
+	--fs-body: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+	--fs-small: 0.875rem;
+	--measure: 68ch;
+
+	/* Spacing. */
+	--gutter: clamp(1rem, 4vw, 3rem);
+	--section: clamp(4rem, 10vw, 9rem);
+
+	/*
+	 * Map Kadence's global palette to the brand colors so default Kadence and WooCommerce
+	 * output is dark until each part gets its own template (loaded after kadence-global).
+	 */
+	--global-palette1: var(--signal-blue);
+	--global-palette2: var(--deep-blue);
+	--global-palette3: var(--paper);
+	--global-palette4: var(--paper);
+	--global-palette5: var(--paper-muted);
+	--global-palette6: #8a91a0;
+	--global-palette7: #22232b;
+	--global-palette8: var(--surface);
+	--global-palette9: var(--ink);
+	--global-palette-highlight: var(--signal-blue);
+	--global-palette-highlight-alt: var(--ice);
+	/* Buttons: paper on deep blue (4.8:1); signal blue stays for links, focus and glow. */
+	--global-palette-btn-bg: var(--deep-blue);
+	--global-palette-btn-bg-hover: var(--deep-blue-dark);
+	--global-palette-btn: var(--paper);
+	--global-palette-btn-hover: var(--paper);
+	--global-body-font-family: var(--font-body);
+	--global-heading-font-family: var(--font-display);
+}
