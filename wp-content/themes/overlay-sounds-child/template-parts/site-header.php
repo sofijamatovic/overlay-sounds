@@ -10,7 +10,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$overlay_sounds_icon = get_stylesheet_directory_uri() . '/assets/img/icon-white-';
+$overlay_sounds_icon = get_stylesheet_directory_uri() . '/assets/img/icon-white.svg';
 $overlay_sounds_kits = overlay_sounds_get_kit_menu_items();
 $overlay_sounds_wc   = function_exists( 'wc_get_page_permalink' );
 ?>
@@ -19,8 +19,7 @@ $overlay_sounds_wc   = function_exists( 'wc_get_page_permalink' );
 		<a class="os-brand" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home">
 			<img
 				class="os-brand__icon"
-				src="<?php echo esc_url( $overlay_sounds_icon . '96.webp' ); ?>"
-				srcset="<?php echo esc_url( $overlay_sounds_icon . '96.webp' ); ?> 1x, <?php echo esc_url( $overlay_sounds_icon . '192.webp' ); ?> 2x"
+				src="<?php echo esc_url( $overlay_sounds_icon ); ?>"
 				width="36"
 				height="36"
 				alt=""
@@ -37,7 +36,7 @@ $overlay_sounds_wc   = function_exists( 'wc_get_page_permalink' );
 			<ul class="os-nav__list">
 				<?php if ( $overlay_sounds_wc ) : ?>
 					<li class="os-nav__item">
-						<a class="os-nav__link os-nav__link--shop" href="<?php echo esc_url( wc_get_page_permalink( 'shop' ) ); ?>"><?php esc_html_e( 'Shop', 'overlay-sounds-child' ); ?></a>
+						<a class="os-nav__link os-nav__link--line" href="<?php echo esc_url( wc_get_page_permalink( 'shop' ) ); ?>"><?php esc_html_e( 'Shop', 'overlay-sounds-child' ); ?></a>
 					</li>
 				<?php endif; ?>
 

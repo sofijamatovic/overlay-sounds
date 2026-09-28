@@ -10,17 +10,25 @@ Server rules are in [`server-config.md`](server-config.md).
 - [ ] Disable **Check payments**.
 
 ## Legal pages
-- [ ] Publish **Privacy policy** (currently a draft).
+- [ ] Publish **Privacy policy** (currently a draft). Required before launch: the
+      "Create account" form on My account and the checkout link to it ("privacy policy").
 - [ ] Create and publish **Terms of service**, and set it as the WooCommerce terms page.
 - [ ] Publish **Refund and returns policy** (currently a draft), written for digital downloads.
 - [ ] Check that the footer "Legal" column shows all three (it lists published pages only).
 
 ## Content from the owner
-- [ ] **Royalty-free usage note** for product pages (DESIGN.md). Wording must come from
-      the owner; nothing is shown until then.
-- [ ] Real product contents for MAYBACH ("What's inside" is placeholder text).
-- [ ] "Between" as SVG or the font name and web license (hero option a/c).
-- [ ] Logo and icon as SVG.
+- [x] **License text:** Veljko includes it in each kit's download folder. Decide with him whether
+      product pages also say "License included in the download" (nothing is shown now).
+- [x] MAYBACH contents and price from Veljko (30 €; Phrases, Accents, Earcandy, MIDIs, Presets,
+      Drum Kit, Bonus Loops).
+- [ ] MAYBACH final cover: the current one is a demo and still shows the old brand
+      **"FREQSTATE"** (top and top-right badge).
+- [ ] MAYBACH final name and description (name may change).
+- [ ] mp3 previews for every kit (the player slot only appears once a preview exists).
+- [x] "Between" as SVG (done: `between.svg`) and the icon as SVG (done).
+- [ ] Wordmark "OVERLAY SOUNDS" as SVG.
+- [ ] Confirm the source and license of the **Humane** font with the owner (web embedding
+      allowed, which license tier, proof of purchase) before it is used on the live site.
 
 ## Server
 - [ ] Apply every rule in `docs/server-config.md` on the production server and verify

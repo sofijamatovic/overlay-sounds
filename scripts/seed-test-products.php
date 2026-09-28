@@ -185,7 +185,9 @@ function overlay_sounds_seed_description( $intro, $inside ) {
 		$items .= '<li>' . esc_html( $line ) . "</li>\n";
 	}
 
-	return '<p>' . esc_html( $intro ) . "</p>\n<h3>What's inside</h3>\n<ul>\n" . $items . '</ul>';
+	$intro_html = '' !== $intro ? '<p>' . esc_html( $intro ) . "</p>\n" : '';
+
+	return $intro_html . "<h3>What's inside</h3>\n<ul>\n" . $items . '</ul>';
 }
 
 // ---------------------------------------------------------------------------
@@ -257,13 +259,13 @@ $overlay_sounds_products = array(
 		'name'     => 'MAYBACH',
 		'label'    => 'MULTI KIT',
 		'category' => 'Multi Kits',
-		'price'    => '34.99',
+		'price'    => '30',
 		'featured' => true,
+		// Demo cover from Veljko (final cover, name and description still to come).
 		'cover'    => $overlay_sounds_theme_dir . '/assets/source/Maybach Multi Kit Cover.png',
-		'short'    => 'The complete Overlay Sounds multi kit: drums, melodies and one-shots in one pack.',
-		// TODO: replace with Veljko's real contents for Maybach.
-		'intro'    => 'A full multi kit with drums, melodic loops and one-shots, made to work together from the first bar.',
-		'inside'   => array( 'Drum one-shots and 808s', 'Melodic loops with stems', 'One-shots and FX', 'WAV, 24-bit' ),
+		'short'    => '',
+		'intro'    => '',
+		'inside'   => array( 'Phrases', 'Accents', 'Earcandy', 'MIDIs', 'Presets', 'Drum Kit', 'Bonus Loops' ),
 	),
 );
 

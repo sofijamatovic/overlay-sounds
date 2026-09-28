@@ -36,6 +36,16 @@
 	border-bottom-color: transparent;
 }
 
+/* Extra safety over the light top of the hero (the hero also has a dark top band). */
+.os-header.is-home.os-js:not(.is-scrolled):not(.is-open) .os-brand,
+.os-header.is-home.os-js:not(.is-scrolled):not(.is-open) .os-nav__link {
+	text-shadow: 0 1px 10px rgba(14, 14, 19, 0.45);
+}
+
+.os-header.is-home.os-js:not(.is-scrolled):not(.is-open) .os-brand__icon {
+	filter: drop-shadow(0 1px 8px rgba(14, 14, 19, 0.45));
+}
+
 .os-header__inner {
 	display: flex;
 	flex-wrap: wrap;
@@ -102,23 +112,6 @@
 .os-nav__link:hover,
 .os-nav__link:focus-visible {
 	color: var(--ice);
-}
-
-/* Shop: the one highlighted action (paper on deep blue, 4.8:1). */
-.os-nav__link--shop {
-	padding: 0.55rem 1.15rem;
-	background: var(--deep-blue);
-	color: var(--paper);
-	letter-spacing: 0.04em;
-	box-shadow: 0 0 1.5rem rgba(4, 119, 247, 0.3);
-	transition: background-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.os-nav__link--shop:hover,
-.os-nav__link--shop:focus-visible {
-	background: var(--deep-blue-dark);
-	color: var(--paper);
-	box-shadow: 0 0 2.25rem rgba(4, 119, 247, 0.55);
 }
 
 /* Other links: a line that grows from the center; identical on hover and keyboard focus. */
@@ -447,10 +440,6 @@
 		margin: 1rem 0 0;
 	}
 
-	.os-js .os-nav__link--shop {
-		padding: 0.25rem 0.9rem;
-	}
-
 	/* Line effect is for the desktop bar only. */
 	.os-js .os-nav__link--line::before {
 		display: none;
@@ -470,62 +459,54 @@ html.os-menu-open body {
 	overflow: hidden;
 }
 
-/* ---------- Footer ---------- */
+/* ---------- Footer: the finale ---------- */
 
+/*
+ * Starts on --ink (no edge with the section above); the hero light rises from the
+ * bottom. Light opacity 0.6 + a thin dark band under the bottom bar keep all text AA
+ * (worst case over the brightest pixel: links 12:1, brand line 4.9:1, bottom bar 7.5:1).
+ */
 .os-footer {
-	background: var(--navy);
+	position: relative;
+	isolation: isolate;
+	overflow: hidden;
+	padding: clamp(4rem, 10vw, 8rem) var(--gutter) 0;
+	background: var(--ink);
 	color: var(--paper);
 }
 
-.os-footer__inner {
-	display: grid;
-	grid-template-columns: minmax(14rem, 1fr) 2fr;
-	gap: 3rem var(--gutter);
-	padding: clamp(3rem, 7vw, 5.5rem) var(--gutter) 3rem;
+.os-footer__light {
+	position: absolute;
+	right: 0;
+	bottom: -30%;
+	left: 0;
+	z-index: -2;
+	height: 130%;
+	opacity: 0.6;
+	-webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 70%);
+	mask-image: linear-gradient(180deg, transparent 0%, #000 70%);
+	pointer-events: none;
 }
 
-.os-footer__icon {
-	width: 56px;
-	height: 56px;
+/* Hero background flipped: its light top becomes the bottom; the white band is cut off. */
+.os-footer__light img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	transform: scaleY(-1);
 }
 
-.os-footer__slogan {
-	margin: 1.25rem 0 0;
-	font-family: var(--font-display);
-	font-size: clamp(2rem, 4vw, 3.25rem);
-	line-height: 1;
-	text-transform: uppercase;
-}
-
-.os-footer__slogan .script {
-	display: inline-block;
-	margin: 0 0.1em;
-	font-size: 1.15em;
-	line-height: 0.8;
-	color: var(--ice);
-}
-
-.os-footer__cols {
-	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
-	gap: 2rem;
-}
-
-.os-footer__title {
-	margin: 0 0 1rem;
-	font-size: 1rem;
-	letter-spacing: 0.06em;
-	color: var(--paper-muted);
-}
-
-.os-footer__col ul {
-	margin: 0;
-	padding: 0;
-	list-style: none;
-}
-
-.os-footer__col li {
-	margin: 0 0 0.6rem;
+/* Grain over the footer background (not over any content image). */
+.os-footer::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background-image: var(--grain);
+	background-size: 240px 240px;
+	opacity: 0.12;
+	pointer-events: none;
 }
 
 .os-footer a {
@@ -537,28 +518,166 @@ html.os-menu-open body {
 .os-footer a:focus-visible {
 	color: var(--ice);
 	text-decoration: underline;
-	text-underline-offset: 0.2em;
+	text-underline-offset: 0.25em;
 }
 
 .os-footer :focus-visible {
 	outline-color: var(--ice);
 }
 
-.os-footer__bar {
-	padding: 1.25rem var(--gutter);
-	border-top: 1px solid rgba(242, 242, 240, 0.18);
-	font-size: var(--fs-small);
-	color: var(--paper-muted);
+/* One compact row: icon | links | social. */
+.os-footer__top {
+	display: grid;
+	grid-template-columns: auto 1fr auto;
+	gap: 1.25rem 2rem;
+	align-items: center;
 }
 
-.os-footer__bar p {
+.os-footer__home {
+	display: inline-flex;
+}
+
+.os-footer__icon {
+	display: block;
+	width: 40px;
+	height: 40px;
+}
+
+.os-footer__nav ul,
+.os-social,
+.os-footer__meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem 1.5rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.os-footer__nav ul {
+	justify-content: center;
+}
+
+.os-footer li {
+	max-width: none;
+}
+
+.os-footer__nav a,
+.os-social__link {
+	font-size: 0.9375rem;
+	font-weight: 500;
+}
+
+.os-social__link {
+	display: inline-flex;
+	gap: 0.45rem;
+	align-items: center;
+}
+
+.os-social__icon {
+	flex: 0 0 auto;
+}
+
+/* The brand line: one line across nearly the full width (two lines on mobile). */
+.os-footer__slogan {
+	max-width: none;
+	margin: clamp(3rem, 8vw, 6rem) 0 clamp(1.5rem, 3vw, 2.5rem);
+	font-family: var(--font-display);
+	font-size: 18vw;
+	line-height: 0.9;
+	text-align: center;
+	text-transform: uppercase;
+	color: var(--paper);
+	text-shadow: 0 0.04em 0.3em rgba(6, 24, 95, 0.45);
+}
+
+.os-footer__slogan-line {
+	display: block;
+	white-space: nowrap;
+}
+
+/* Revealed once from blur when the footer enters the viewport (nav.js). */
+.os-footer__slogan.is-pending {
+	opacity: 0.35;
+	filter: blur(14px);
+}
+
+.os-footer__slogan.is-revealed {
+	transition: opacity 1.4s cubic-bezier(0.22, 1, 0.36, 1), filter 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Thin bottom bar on a soft dark band (keeps small text AA over the brightest light). */
+.os-footer__bar {
+	position: relative;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem 1.5rem;
+	align-items: center;
+	justify-content: space-between;
+	margin: 0 calc(-1 * var(--gutter));
+	padding: 1.1rem var(--gutter) 1.25rem;
+	border-top: 1px solid rgba(242, 242, 240, 0.14);
+	background: rgba(14, 14, 19, 0.5);
+	font-size: var(--fs-small);
+}
+
+.os-footer__copy {
 	margin: 0;
 }
 
-@media (max-width: 767px) {
+.os-footer__credit::before {
+	content: "·";
+	margin: 0 0.6em;
+}
 
-	.os-footer__inner,
-	.os-footer__cols {
+.os-footer__meta {
+	gap: 0.5rem 1.25rem;
+}
+
+@media (min-width: 768px) {
+
+	.os-footer__slogan {
+		font-size: min(11.5vw, 15rem);
+	}
+
+	.os-footer__slogan-line {
+		display: inline;
+	}
+}
+
+@media (max-width: 899px) {
+
+	.os-footer__top {
 		grid-template-columns: 1fr;
+		justify-items: start;
+	}
+
+	.os-footer__nav ul {
+		justify-content: flex-start;
+	}
+}
+
+/* Shop, cart, product and other pages: same footer, smaller brand line. */
+.os-footer--compact {
+	padding-top: clamp(3rem, 6vw, 5rem);
+}
+
+.os-footer--compact .os-footer__slogan {
+	margin-top: clamp(2rem, 5vw, 3.5rem);
+	font-size: 11vw;
+}
+
+@media (min-width: 768px) {
+
+	.os-footer--compact .os-footer__slogan {
+		font-size: min(6vw, 7.5rem);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.os-footer__slogan.is-pending {
+		opacity: 1;
+		filter: none;
 	}
 }

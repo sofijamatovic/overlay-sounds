@@ -91,6 +91,20 @@ function overlay_sounds_home_intro_flag() {
 add_action( 'wp_head', 'overlay_sounds_home_intro_flag', 2 );
 
 /**
+ * Inner markup of the glass brand button: the label twice, stacked, for the rolling
+ * hover effect. The second copy is hidden from screen readers.
+ *
+ * @param string $label Plain-text label.
+ * @return string Escaped HTML.
+ */
+function overlay_sounds_brand_button_label( $label ) {
+	return sprintf(
+		'<span class="os-btn__label"><span class="os-btn__text">%1$s</span><span class="os-btn__text os-btn__text--next" aria-hidden="true">%1$s</span></span>',
+		esc_html( $label )
+	);
+}
+
+/**
  * Escape product image markup while keeping responsive attributes
  * (wp_kses_post strips srcset/sizes/decoding).
  *

@@ -2,6 +2,43 @@
  * Header behaviour: mobile full-screen menu, Kits dropdown, scrolled state on home.
  * Without this script the menu stays visible as plain links (see header-footer.css).
  */
+/**
+ * Footer: brand line sharpens from blur once when the footer enters the viewport;
+ * "Back to top" scrolls smoothly (instantly with reduced motion) and moves focus up.
+ * Runs on every page, independent of the header code below.
+ */
+( function () {
+	'use strict';
+
+	var reduce = window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
+	var slogan = document.querySelector( '.os-footer__slogan' );
+
+	if ( slogan && ! reduce && 'IntersectionObserver' in window ) {
+		slogan.classList.add( 'is-pending' );
+		var observer = new IntersectionObserver( function ( entries ) {
+			if ( entries[ 0 ].isIntersecting ) {
+				slogan.classList.add( 'is-revealed' );
+				// Next frame, so the transition runs from the pending state.
+				window.requestAnimationFrame( function () {
+					slogan.classList.remove( 'is-pending' );
+				} );
+				observer.disconnect();
+			}
+		}, { threshold: 0.35 } );
+		observer.observe( slogan );
+	}
+
+	var toTop = document.querySelector( '.os-to-top' );
+	if ( toTop ) {
+		toTop.addEventListener( 'click', function ( event ) {
+			event.preventDefault();
+			window.scrollTo( { top: 0, behavior: reduce ? 'auto' : 'smooth' } );
+			var target = document.querySelector( '.os-brand' ) || document.body;
+			target.focus( { preventScroll: true } );
+		} );
+	}
+}() );
+
 ( function () {
 	'use strict';
 
